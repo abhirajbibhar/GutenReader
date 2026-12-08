@@ -1,0 +1,19 @@
+{
+  "name": "gutenreader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm, dependency-free reader for the Project Gutenberg catalogue.",
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "dev:cf": "wrangler pages dev public --port 8788",
+    "deploy": "wrangler pages deploy public --project-name gutenreader --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

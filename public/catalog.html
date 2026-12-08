@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>Catalogue — GutenReader</title>
+  <meta name="description" content="Browse and search every book in the Project Gutenberg catalogue. Filter by language, subject, type and year; switch between card and table views.">
+  <meta property="og:title" content="The complete Gutenberg catalogue — GutenReader">
+  <meta property="og:description" content="Search and filter 80,000 free public-domain books, then read them in your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="GutenReader home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+        <span>Guten<span class="brand-dot">Reader</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="catalog.html" aria-current="page">Catalogue</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Project Gutenberg catalogue</p>
+        <h1>The whole library,<br>in one place.</h1>
+        <p>Every title in Project Gutenberg's public catalogue. Filter it down, sort it your way, then open a book to read.</p>
+        <div class="page-head-meta" data-head-meta></div>
+      </div>
+    </section>
+
+    <div class="catalog-searchbar">
+      <div class="container inner">
+        <form class="catalog-search input-inline" data-search-form role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input type="search" name="q" placeholder="Search titles, authors or subjects…" autocomplete="off" spellcheck="false" aria-label="Search the catalogue" data-catalog-input>
+          <button class="clear-q" type="button" aria-label="Clear search" data-clear-q hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+          <button class="visually-hidden" type="submit">Search</button>
+        </form>
+        <div class="toolbar-right">
+          <button class="btn btn-outline filter-toggle" type="button" data-open-filters>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            Filters <span class="badge" data-filter-count>0</span>
+          </button>
+          <select class="select sort-select" data-sort aria-label="Sort results">
+            <option value="relevance:">Best match</option>
+            <option value="title:asc">Title A–Z</option>
+            <option value="title:desc">Title Z–A</option>
+            <option value="author:asc">Author A–Z</option>
+            <option value="author:desc">Author Z–A</option>
+            <option value="newest:desc">Recently added</option>
+            <option value="newest:asc">Oldest first</option>
+            <option value="id:asc">Book ID</option>
+          </select>
+          <div class="segmented" role="group" aria-label="Results view">
+            <button type="button" data-view="grid" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+              <span>Cards</span>
+            </button>
+            <button type="button" data-view="table" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <span>Table</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container catalog-layout">
+      <aside class="filters" id="filters" aria-label="Filter the catalogue">
+        <div class="filters-head">
+          <h2>Filter</h2>
+          <div class="filters-head-actions">
+            <button class="btn btn-ghost btn-sm" type="button" data-clear-all>Clear all</button>
+            <button class="icon-btn filters-close" type="button" data-close-filters aria-label="Close filters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-head"><h3>Search in</h3></div>
+          <select class="select" data-scope aria-label="Search within">
+            <option value="all">Everything</option>
+            <option value="title">Titles only</option>
+            <option value="author">Authors only</option>
+            <option value="subject">Subjects only</option>
+          </select>
+          <p class="filter-hint">Book IDs are always searched.</p>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-head"><h3>Type</h3><button type="button" data-clear="types">Reset</button></div>
+          <div data-types></div>
+          <p class="filter-hint">No selection means every type.</p>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-head"><h3>Language</h3><button type="button" data-clear="langs">Reset</button></div>
+          <div class="filter-scroll" data-languages></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-head"><h3>Subject</h3><button type="button" data-clear="subjects">Reset</button></div>
+          <input class="input filter-search" type="search" placeholder="Find a subject…" aria-label="Find a subject" data-subject-filter>
+          <div class="filter-scroll" data-subjects></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-head"><h3>Collection</h3><button type="button" data-clear="lcc">Reset</button></div>
+          <div class="filter-scroll" data-lcc></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-head"><h3>Added to Gutenberg</h3><button type="button" data-clear="years">Reset</button></div>
+          <div class="range-row">
+            <input class="input" type="number" inputmode="numeric" placeholder="From" aria-label="Earliest year added" data-year-from>
+            <span>–</span>
+            <input class="input" type="number" inputmode="numeric" placeholder="To" aria-label="Latest year added" data-year-to>
+          </div>
+          <p class="filter-hint" data-year-hint></p>
+        </div>
+
+        <div class="filter-actions">
+          <button class="btn btn-primary btn-block" type="button" data-close-filters>Show results</button>
+        </div>
+      </aside>
+      <div class="filters-backdrop" data-filters-backdrop></div>
+
+      <section class="results" aria-label="Catalogue results">
+        <div class="results-head">
+          <p class="results-count" data-results-count aria-live="polite">Loading the catalogue…</p>
+          <div class="results-actions">
+            <label for="page-size">Per page</label>
+            <select class="select size-select" id="page-size" data-size>
+              <option value="24">24</option>
+              <option value="48">48</option>
+              <option value="96">96</option>
+            </select>
+          </div>
+        </div>
+        <div class="active-filters" data-active-filters></div>
+        <div data-results-view aria-busy="true">
+          <div class="load-state">
+            <div class="book-spinner"></div>
+            <p data-load-text>Loading 80,000 books…</p>
+            <div class="progress-line"><span data-progress></span></div>
+          </div>
+        </div>
+        <nav class="pager" data-pager aria-label="Pagination" hidden></nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand footer-brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+            <span>Guten<span class="brand-dot">Reader</span></span>
+          </a>
+          <p>A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
+        </div>
+        <div>
+          <h2>Browse</h2>
+          <div class="footer-links">
+            <a href="catalog.html">All books</a>
+            <a href="catalog.html?sort=newest">Recently added</a>
+            <a href="catalog.html?lang=fr">Books in French</a>
+            <a href="catalog.html?lang=de">Books in German</a>
+          </div>
+        </div>
+        <div>
+          <h2>About</h2>
+          <p>Texts come from <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> GutenReader</span>
+        <span>Free to read. Free to share.</span>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="load-state">GutenReader needs JavaScript to search and read books.</div>
+  </noscript>
+  <script type="module" src="assets/js/catalog-page.js"></script>
+</body>
+</html>

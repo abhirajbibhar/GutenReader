@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f2e9">
+  <title>Reading — GutenReader</title>
+  <meta name="description" content="A distraction-free reader for free Project Gutenberg books.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body class="reader-page">
+  <header class="reader-header">
+    <a class="icon-btn" href="catalog.html" data-back aria-label="Back to book details">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <div class="reader-title-wrap">
+      <div class="reader-title" data-reader-title>Opening book…</div>
+      <div class="reader-subtitle" data-reader-author></div>
+    </div>
+    <span class="reader-pct" data-pct aria-hidden="true">0%</span>
+    <button class="icon-btn reader-toc-toggle" type="button" data-toc-toggle aria-label="Table of contents" aria-expanded="true" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+    </button>
+    <button class="icon-btn" type="button" data-settings-toggle aria-label="Reading settings" aria-expanded="false">
+      <span class="aa-label">Aa</span>
+    </button>
+  </header>
+
+  <div class="reader-progress" aria-hidden="true"><span data-progress-bar></span></div>
+
+  <div class="reader-body">
+    <aside class="reader-toc" data-toc aria-label="Table of contents" hidden>
+      <h2>Contents</h2>
+      <nav class="toc-list" data-toc-list></nav>
+    </aside>
+    <div class="reader-toc-backdrop" data-toc-backdrop></div>
+
+    <div class="reader-stage">
+      <div class="reader-loading" data-loading>
+        <div class="book-spinner"></div>
+        <p data-loading-text>Fetching the text from Project Gutenberg…</p>
+        <p class="muted reader-loading-note">Longer books can take a few seconds the first time.</p>
+      </div>
+      <iframe class="reader-frame" data-frame title="Book text" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"></iframe>
+
+      <div class="selection-bar" data-selection-bar role="toolbar" aria-label="Selected text" hidden>
+        <button class="btn btn-primary btn-sm" type="button" data-copy-cite>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+          Copy
+        </button>
+        <button class="btn btn-outline btn-sm" type="button" data-define>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>
+          Define
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="dict-panel" data-dict role="dialog" aria-modal="false" aria-label="Dictionary" hidden>
+    <div class="dict-head">
+      <div class="dict-title">
+        <h2 data-dict-word></h2>
+        <span class="dict-phonetic" data-dict-phonetic></span>
+      </div>
+      <button class="icon-btn" type="button" data-dict-close aria-label="Close dictionary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="dict-body" data-dict-body aria-live="polite"></div>
+    <div class="dict-foot">
+      <button class="btn btn-primary btn-sm" type="button" data-dict-copy-all hidden>Copy definition</button>
+      <a class="btn btn-ghost btn-sm" data-dict-wiktionary href="https://en.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary ↗</a>
+    </div>
+  </aside>
+
+  <div class="reader-settings-backdrop" data-settings-backdrop></div>
+  <div class="reader-settings" data-settings role="dialog" aria-modal="false" aria-label="Reading settings" hidden>
+    <h2>Reading settings</h2>
+
+    <div class="settings-group">
+      <div class="settings-row"><span>Page</span></div>
+      <div class="theme-swatches" data-papers>
+        <button type="button" class="theme-swatch" data-paper="light" aria-pressed="false"><span class="sw" style="background:#fffdf8"></span>Light</button>
+        <button type="button" class="theme-swatch" data-paper="sepia" aria-pressed="true"><span class="sw" style="background:#f6ecd8"></span>Sepia</button>
+        <button type="button" class="theme-swatch" data-paper="dark" aria-pressed="false"><span class="sw" style="background:#17140f"></span>Dark</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <span>Typeface</span>
+        <div class="seg-small" data-font>
+          <button type="button" data-font-value="serif" aria-pressed="true">Serif</button>
+          <button type="button" data-font-value="sans" aria-pressed="false">Sans</button>
+        </div>
+      </div>
+      <div class="settings-row"><span>Text size</span><span data-size-label>19 px</span></div>
+      <input type="range" min="15" max="30" step="1" value="19" data-size-range aria-label="Text size">
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row"><span>Line height</span><span data-leading-label>1.65</span></div>
+      <input type="range" min="1.3" max="2.1" step="0.05" value="1.65" data-leading-range aria-label="Line height">
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <span>Copy with source</span>
+        <div class="seg-small" data-cite>
+          <button type="button" data-cite-value="on" aria-pressed="true">On</button>
+          <button type="button" data-cite-value="off" aria-pressed="false">Off</button>
+        </div>
+      </div>
+      <p class="settings-hint">Copying a sentence or paragraph adds the author, book, section, page and links.</p>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <span>Page width</span>
+        <div class="seg-small" data-width>
+          <button type="button" data-width-value="narrow" aria-pressed="false">Narrow</button>
+          <button type="button" data-width-value="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-width-value="wide" aria-pressed="false">Wide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/read.js"></script>
+</body>
+</html>
