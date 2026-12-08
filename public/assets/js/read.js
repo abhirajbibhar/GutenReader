@@ -39,9 +39,9 @@ const BOOK_URL = bookUrl(id);
 document.querySelector('[data-back]').href = BOOK_URL;
 
 const PAPERS = {
-  light: { bg: '#fffdf8', fg: '#211d18', accent: '#a3471f' },
-  sepia: { bg: '#f6ecd8', fg: '#3a3024', accent: '#8f4a22' },
-  dark: { bg: '#17140f', fg: '#e7ddcc', accent: '#e08a5f' },
+  light: { bg: '#fbfcfa', fg: '#202b28', accent: '#3f6f63' },
+  sepia: { bg: '#f6ecd8', fg: '#3a3024', accent: '#3f6f63' },
+  dark: { bg: '#111614', fg: '#e5eae6', accent: '#8cbfae' },
 };
 const FONTS = {
   serif:
@@ -506,6 +506,8 @@ function setSetting(key, value) {
 function applyPaper() {
   const paper = PAPERS[settings.paper];
   document.documentElement.style.setProperty('--reader-paper', paper.bg);
+  document.documentElement.style.setProperty('--reader-fg', paper.fg);
+  document.documentElement.style.setProperty('--reader-accent', paper.accent);
   if (!frameDoc) return;
   const root = frameDoc.documentElement;
   root.style.setProperty('--gr-bg', paper.bg);
@@ -521,7 +523,10 @@ function applyPaper() {
 // The reader chrome (settings panel, header) follows the site theme, but the
 // paper colour also tints selected controls where it matters.
 function applyChromeSettings() {
-  document.documentElement.style.setProperty('--reader-paper', PAPERS[settings.paper].bg);
+  const paper = PAPERS[settings.paper];
+  document.documentElement.style.setProperty('--reader-paper', paper.bg);
+  document.documentElement.style.setProperty('--reader-fg', paper.fg);
+  document.documentElement.style.setProperty('--reader-accent', paper.accent);
 }
 
 function syncSettingsUI() {
@@ -685,7 +690,7 @@ const READER_CSS = `
 :root {
   --gr-bg: #f6ecd8;
   --gr-fg: #3a3024;
-  --gr-accent: #8f4a22;
+  --gr-accent: #3f6f63;
   --gr-size: 19px;
   --gr-font: Georgia, serif;
   --gr-leading: 1.65;
