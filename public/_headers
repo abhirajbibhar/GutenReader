@@ -1,10 +1,10 @@
-# GutenReader is a static site plus two proxy routes under /api.
+# GutenReader is a static site plus one proxy route under /api.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gutenberg.org; connect-src 'self'; font-src 'self' data:; media-src 'self' https://www.gutenberg.org; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.gutenberg.org; connect-src 'self' https://api.dictionaryapi.dev; font-src 'self' data:; media-src 'self' https://www.gutenberg.org; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate

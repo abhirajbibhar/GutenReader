@@ -14,6 +14,8 @@ const BLOCKY = new Set([
 const MIN_CITE_WORDS = 3;
 const MAX_DEFINE_WORDS = 4;
 const DICT_LANGS = { en: 'en', hi: 'hi', es: 'es', fr: 'fr', ja: 'ja', ru: 'ru', de: 'de', it: 'it', ko: 'ko', pt: 'pt-BR', ar: 'ar', tr: 'tr' };
+// The dictionary API is called straight from the browser; it sends CORS headers.
+const DICTIONARY_API = 'https://api.dictionaryapi.dev';
 
 /* ---------------- Small helpers ---------------- */
 
@@ -435,21 +437,34 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
     dict.body.innerHTML = html;
   }
 
+  /** Turn a dictionaryapi.dev v2 entry list into the record the reader renders. */
+  function entryFrom(list, term) {
+    const first = list[0] || {};
+    const license = first.license || { name: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0' };
+    return {
+      word: String(first.word || term),
+      phonetic: String(first.phonetic || (first.phonetics || []).map((p) => p && p.text).find(Boolean) || ''),
+      meanings: list.flatMap((e) => e.meanings || []).filter((m) => (m.definitions || []).length),
+      license,
+      sourceUrls: first.sourceUrls || [],
+    };
+  }
+
   async function fetchEntry(term, lang) {
     const key = `${lang}:${term.toLowerCase()}`;
     if (cache.has(key)) return cache.get(key);
     try {
-      const res = await fetch(`/api/define/${encodeURIComponent(term)}?lang=${encodeURIComponent(lang)}`, {
+      const res = await fetch(`${DICTIONARY_API}/api/v2/entries/${encodeURIComponent(lang)}/${encodeURIComponent(term)}`, {
         headers: { Accept: 'application/json' },
       });
       let result;
-      if (res.status === 404 || res.status === 400) {
+      if (res.status === 404) {
         result = { status: 'missing' };
       } else if (!res.ok) {
         return { status: 'error' };
       } else {
-        const data = await res.json();
-        result = data && data.found ? { status: 'found', entry: data } : { status: 'missing' };
+        const list = await res.json();
+        result = Array.isArray(list) && list.length ? { status: 'found', entry: entryFrom(list, term) } : { status: 'missing' };
       }
       cache.set(key, result);
       return result;

@@ -10,7 +10,7 @@
  *   npm run dev                      -> http://127.0.0.1:8788
  *   PORT=3000 npm run dev            -> another port
  *   HOST=0.0.0.0 npm run dev         -> reachable from your phone on the LAN
- *   GUTENBERG_ORIGIN=... DICTIONARY_ORIGIN=...   -> point /api/* at a mirror/mock
+ *   GUTENBERG_ORIGIN=...   -> point /api/* at a mirror/mock
  */
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
@@ -81,7 +81,6 @@ function applyHeaders(res, pathname) {
 
 const ROUTES = [
   { pattern: /^\/api\/book\/([^/]+)\/?$/, file: 'api/book/[id].js', param: 'id' },
-  { pattern: /^\/api\/define\/([^/]+)\/?$/, file: 'api/define/[word].js', param: 'word' },
 ];
 
 async function runFunction(req, res, url, route, match) {

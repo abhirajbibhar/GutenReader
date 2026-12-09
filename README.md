@@ -15,7 +15,7 @@ Search ~80,000 public-domain titles, filter by language, subject, Library of Con
 | Pages | Static HTML, one CSS file, plain ES modules. No framework. |
 | Catalogue | Prebuilt JSON from Gutenberg's `pg_catalog.csv` (zero-dependency Node script). |
 | Book text | A Cloudflare Pages Function that proxies and caches gutenberg.org. |
-| Dictionary | A second Pages Function that looks words up in the Free Dictionary API and caches the answer. |
+| Dictionary | Lookups go straight from the browser to the Free Dictionary API (api.dictionaryapi.dev). |
 | Hosting | Cloudflare Pages (static assets + `/api/*` functions). |
 | Runtime deps | None. Dev dependency: `wrangler`. |
 
@@ -89,14 +89,13 @@ The catalogue page shows the build date from the manifest.
 | `/about.html` | About, privacy and FAQ |
 | `/read.html?id=1342&para=14&s=…` | A link to one passage: opens the reader, scrolls to it and highlights it |
 | `/api/book/:id` | Proxy for Gutenberg HTML (falls back to plain text), edge-cached 24 h |
-| `/api/define/:word?lang=en` | Compact dictionary entry for a word or short phrase, edge-cached |
 
 The proxy returns upstream markup as `text/plain` with `nosniff`, so a direct visit cannot execute anything from the source document. The reader parses it in a sandboxed same-origin iframe, strips Gutenberg's boilerplate, rewrites relative asset URLs and removes scripts and inline event handlers.
 
 ## Reader tools
 
 - **Copy with source.** Select a sentence or paragraph and copy it (Ctrl/⌘+C, or the *Copy with source* button). The clipboard gets the quote plus author, book, section, printed page number (when the Gutenberg edition marks pages, otherwise how far through the book it is), a GutenReader link that jumps back to the passage, and Project Gutenberg links. Rich editors receive a formatted blockquote. Copying one or two words stays a plain copy, and the behaviour can be switched off in the reader settings (Aa).
-- **Dictionary.** Select a word, choose *Define*, and copy a single definition or the whole entry. With the panel open, selecting another word looks it up automatically. English forms such as *running* fall back to *run*. Lookups go through `/api/define/:word`, so the browser never contacts the dictionary service directly and the Content-Security-Policy stays `connect-src 'self'`.
+- **Dictionary.** Select a word, choose *Define*, and copy a single definition or the whole entry. With the panel open, selecting another word looks it up automatically. English forms such as *running* fall back to *run*. Lookups go directly to the Free Dictionary API (api.dictionaryapi.dev), so only the word and its language leave the browser.
 
 ## Notes and limitations
 
@@ -108,4 +107,4 @@ The proxy returns upstream markup as `text/plain` with `nosniff`, so a direct vi
 
 ## Privacy
 
-No analytics, no cookies, no third-party scripts. Cloudflare processes requests to deliver the site. Reading position, theme and typography settings never leave the browser. The one thing that leaves your device on purpose is a word you ask the dictionary to define: your server sends just that word (and the language) to dictionaryapi.dev and caches the answer; nothing about you or the book is attached.
+No analytics, no cookies, no third-party scripts. Cloudflare processes requests to deliver the site. Reading position, theme and typography settings never leave the browser. The one thing that leaves your device on purpose is a word you ask the dictionary to define: your browser sends just that word (and the language) to dictionaryapi.dev; nothing about you or the book is attached.
