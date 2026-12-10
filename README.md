@@ -2,7 +2,7 @@
 
 A calm, accountless reader for the complete [Project Gutenberg](https://www.gutenberg.org) catalogue.
 
-Search ~80,000 public-domain titles, filter by language, subject, Library of Congress collection, type and year, switch between cards and a sortable table, then read in a distraction-free reader with a table of contents, three paper themes and adjustable typography. No sign-in, no tracking, no server-side user data.
+Search ~80,000 public-domain titles, filter by language, subject, Library of Congress collection, type and year, switch between cards and a sortable table, then read in a distraction-free reader with a table of contents, three paper themes and adjustable typography. Install it as an app on desktop or phone and it keeps working offline. No sign-in, no tracking, no server-side user data.
 
 **Live app:** deploy with the steps below (Cloudflare Pages).
 
@@ -12,23 +12,30 @@ Search ~80,000 public-domain titles, filter by language, subject, Library of Con
 
 | Piece | What it is |
 | --- | --- |
-| Pages | Static HTML, one CSS file, plain ES modules. No framework. |
+| Pages | Static HTML styled with Tailwind utilities, plain ES modules. No framework. |
+| Styles | Tailwind CSS v4, compiled ahead of time into one committed stylesheet. |
 | Catalogue | Prebuilt JSON from Gutenberg's `pg_catalog.csv` (zero-dependency Node script). |
 | Book text | A Cloudflare Pages Function that proxies and caches gutenberg.org. |
 | Dictionary | Lookups go straight from the browser to the Free Dictionary API (api.dictionaryapi.dev). |
+| PWA | Web app manifest, generated icons and a service worker for offline reading and install. |
 | Hosting | Cloudflare Pages (static assets + `/api/*` functions). |
-| Runtime deps | None. Dev dependency: `wrangler`. |
+| Runtime deps | None. Dev dependencies: `tailwindcss`, `@tailwindcss/cli`, `wrangler`. |
 
-The app is designed to remain maintainable: no bundler, no minification, no client-side library that can break. All source is readable and directly editable.
+The app is designed to remain maintainable: no runtime framework, no client-side library that can break, and the stylesheet is generated from the markup rather than hand-maintained. All source is readable and directly editable.
 
 ## Quick start
 
 ```bash
 npm run catalog     # downloads pg_catalog.csv and rebuilds public/data (optional: data is committed)
+npm install         # once, for the Tailwind CLI
+echo "edit any page or assets/js/*.js"
+npm run css         # rebuild public/assets/css/tailwind.css
 npm run dev         # http://127.0.0.1:8788
 ```
 
 `npm run dev` starts a small zero-dependency Node server (`scripts/dev-server.mjs`). It serves `public/` with the headers from `public/_headers`, extensionless URLs and `404.html`, and runs the real functions in `functions/` for `/api/*`. It needs only Node 20+, no `npm install`, and no wrangler.
+
+Tailwind scans `public/**/*.html` and `public/assets/js/*.js`, so new utility classes in markup or JS templates are picked up by `npm run css`. The compiled file is committed, which keeps deployment and local preview free of a build step.
 
 Options: `PORT=3000 npm run dev`, `HOST=0.0.0.0 npm run dev` (open it from your phone on the same network).
 
@@ -51,7 +58,7 @@ This deploys to the Pages project named `gutenreader` at <https://gutenreader.pa
 
 Pages project settings, if you connect a Git repository instead of using the CLI:
 
-- **Build command:** `npm run catalog`
+- **Build command:** `npm run css && npm run catalog`
 - **Build output directory:** `public`
 - **Functions directory:** `functions` (default)
 
@@ -89,8 +96,18 @@ The catalogue page shows the build date from the manifest.
 | `/about.html` | About, privacy and FAQ |
 | `/read.html?id=1342&para=14&s=…` | A link to one passage: opens the reader, scrolls to it and highlights it |
 | `/api/book/:id` | Proxy for Gutenberg HTML (falls back to plain text), edge-cached 24 h |
+| `/manifest.webmanifest` | PWA metadata: name, icons, shortcuts, standalone display |
+| `/sw.js` | Service worker: app-shell cache, offline pages, cached book text |
 
 The proxy returns upstream markup as `text/plain` with `nosniff`, so a direct visit cannot execute anything from the source document. The reader parses it in a sandboxed same-origin iframe, strips Gutenberg's boilerplate, rewrites relative asset URLs and removes scripts and inline event handlers.
+
+## Installing the app (PWA)
+
+GutenReader is installable on desktop and mobile. The header shows an **Install** button when the browser offers one; on iOS use Share → *Add to Home Screen* (the button points this out). Installed windows open in standalone mode with the app icon and theme colour.
+
+The service worker (`public/sw.js`) precaches the pages, stylesheet, modules, icons and catalogue manifest. Pages and assets are tried from the network first and fall back to the cache, the catalogue JSON is refreshed behind a cached copy, and book text is cached the first time you open a book. A book you have already read can therefore be reopened offline; a new one still needs a connection.
+
+When you ship changes, bump `VERSION` at the top of `sw.js` so old caches are removed on activation.
 
 ## Reader tools
 
@@ -104,6 +121,7 @@ The proxy returns upstream markup as `text/plain` with `nosniff`, so a direct vi
 - **Gutenberg markup varies.** The reader keeps each book's own CSS but removes the header/footer and Gutenberg licence block. A small number of unusual editions may look different from the Gutenberg site.
 - **Non-text entries** (audio, images, datasets) appear in the catalogue but are not readable here; the book page links to Gutenberg.
 - **Reader progress and settings** live in `localStorage` only. There is no sync and no account system.
+- **Offline reading is best-effort.** The app shell and catalogue work offline after the first visit, and previously opened books are cached. Gutenberg requests still fail without a connection, and clearing site data removes installs and caches.
 
 ## Privacy
 

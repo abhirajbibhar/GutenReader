@@ -73,7 +73,7 @@ let activeHeading = '';
 let bookMeta = { title: `Project Gutenberg #${id}`, author: '', lang: 'en' };
 let saveTimer = null;
 let rafPending = false;
-let tocOpen = !matchMedia('(max-width: 860px)').matches;
+let tocOpen = !matchMedia('(max-width: 1024px)').matches;
 let tocAvailable = false;
 let loadingNote = null;
 let bookFormat = 'html';
@@ -278,7 +278,7 @@ function buildToc() {
     }
   });
 
-  tocList.innerHTML = headings
+    tocList.innerHTML = headings
     .map((heading) => {
       const level = Number(heading.tagName.slice(1));
       const label = heading.textContent.replace(/\s+/g, ' ').trim();
@@ -296,7 +296,7 @@ tocList.addEventListener('click', (event) => {
   target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   activeHeading = target.id;
   markActiveToc();
-  if (matchMedia('(max-width: 860px)').matches) {
+  if (matchMedia('(max-width: 1024px)').matches) {
     tocOpen = false;
     applyTocState();
   }
@@ -309,7 +309,7 @@ tocList.addEventListener('click', (event) => {
 
 function markActiveToc() {
   for (const link of $$('[data-target]', tocList)) {
-    link.classList.toggle('is-active', link.dataset.target === activeHeading);
+    link.toggleAttribute('data-active', link.dataset.target === activeHeading);
   }
 }
 
@@ -337,26 +337,28 @@ tocBackdrop.addEventListener('click', () => {
 });
 
 function applyTocState() {
-  const mobile = matchMedia('(max-width: 860px)').matches;
+  const mobile = matchMedia('(max-width: 1024px)').matches;
   if (!tocAvailable) {
     toc.hidden = true;
-    tocBackdrop.classList.remove('is-open');
+    tocBackdrop.removeAttribute('data-open');
     tocToggle.setAttribute('aria-expanded', 'false');
     return;
   }
   if (mobile) {
     toc.hidden = false;
-    toc.classList.toggle('is-open', tocOpen);
-    tocBackdrop.classList.toggle('is-open', tocOpen);
+    if (tocOpen) toc.setAttribute('data-open', 'true');
+    else toc.removeAttribute('data-open');
+    if (tocOpen) tocBackdrop.setAttribute('data-open', 'true');
+    else tocBackdrop.removeAttribute('data-open');
   } else {
-    toc.classList.remove('is-open');
-    tocBackdrop.classList.remove('is-open');
+    toc.removeAttribute('data-open');
+    tocBackdrop.removeAttribute('data-open');
     toc.hidden = !tocOpen;
   }
   tocToggle.setAttribute('aria-expanded', String(tocOpen));
 }
 
-matchMedia('(max-width: 860px)').addEventListener('change', (event) => {
+matchMedia('(max-width: 1024px)').addEventListener('change', (event) => {
   tocOpen = !event.matches;
   applyTocState();
 });
@@ -444,7 +446,7 @@ function onFrameKeydown(event) {
 function closePanels() {
   tools.closeDictionary();
   if (!settingsPanel.hidden) closeSettings();
-  if (tocOpen && matchMedia('(max-width: 860px)').matches) {
+  if (tocOpen && matchMedia('(max-width: 1024px)').matches) {
     tocOpen = false;
     applyTocState();
   }
@@ -461,18 +463,20 @@ settingsToggle.addEventListener('click', () => {
   else closeSettings();
 });
 settingsBackdrop.addEventListener('click', closeSettings);
+$('[data-settings-close]')?.addEventListener('click', closeSettings);
 
 function openSettings() {
   tools.closeDictionary();
   settingsPanel.hidden = false;
-  settingsBackdrop.classList.add('is-open');
+  settingsBackdrop.setAttribute('data-open', 'true');
   settingsToggle.setAttribute('aria-expanded', 'true');
   applyChromeSettings();
+  settingsPanel.querySelector('[data-settings-close]')?.focus({ preventScroll: true });
 }
 
 function closeSettings() {
   settingsPanel.hidden = true;
-  settingsBackdrop.classList.remove('is-open');
+  settingsBackdrop.removeAttribute('data-open');
   settingsToggle.setAttribute('aria-expanded', 'false');
 }
 
@@ -554,20 +558,21 @@ function syncSettingsUI() {
 
 function showError(message) {
   if (loadingText) loadingText.textContent = '';
-  loading.innerHTML = `<div class="reader-error">
-    <h1>We couldn't open this book</h1>
-    <p class="muted">${escapeHtml(message)}</p>
-    <div class="button-row">
-      <a class="btn btn-outline btn-sm" href="${gutenbergBook(id)}" target="_blank" rel="noopener">Open on Gutenberg ↗</a>
-      <a class="btn btn-ghost btn-sm" href="${BOOK_URL}">Book details</a>
+  loading.innerHTML = `<div class="grid max-w-[46ch] justify-items-center gap-3">
+    <h1 class="text-2xl">We couldn't open this book</h1>
+    <p class="text-sm text-muted">${escapeHtml(message)}</p>
+    <div class="mt-1 flex flex-wrap justify-center gap-3">
+      <a class="inline-flex h-9 items-center rounded-lg border border-line-strong bg-surface px-3 text-[13px] font-medium text-ink transition hover:border-ink-soft" href="${gutenbergBook(id)}" target="_blank" rel="noopener">Open on Gutenberg ↗</a>
+      <a class="inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="${BOOK_URL}">Book details</a>
     </div>
   </div>`;
   const retry = document.createElement('button');
-  retry.className = 'btn btn-primary btn-sm';
+  retry.className =
+    'inline-flex h-9 items-center rounded-lg bg-accent px-3 text-[13px] font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover';
   retry.type = 'button';
   retry.textContent = 'Try again';
   retry.addEventListener('click', () => location.reload());
-  loading.querySelector('.button-row')?.append(retry);
+  loading.querySelector('.mt-1')?.append(retry);
   loading.hidden = false;
 }
 
@@ -705,38 +710,146 @@ body {
   line-height: var(--gr-leading) !important;
   max-width: var(--gr-width);
   margin: 0 auto !important;
-  padding: 44px 24px 88px !important;
+  padding: 48px 28px 96px !important;
   box-sizing: border-box;
   overflow-wrap: break-word;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
 }
+
+/* Gutenberg documents ship their own old-fashioned stylesheet, so the reader
+   has to be a little assertive to keep the page calm and consistent. */
 p, li, dd, dt, td, th, blockquote { color: inherit; }
-h1, h2, h3, h4, h5, h6 { font-family: var(--gr-font); color: inherit; line-height: 1.22; }
-a { color: var(--gr-accent); }
+p {
+  margin: 0 0 1.05em;
+  text-indent: 0;
+  text-align: left;
+  hyphens: auto;
+}
+p:first-child, p:first-of-type { margin-top: 0; }
+p + p { margin-top: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--gr-font) !important;
+  color: inherit !important;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  margin: 2em 0 0.8em;
+}
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.38em; }
+h3 { font-size: 1.18em; }
+h4, h5, h6 { font-size: 1.04em; }
+h1:first-child, h2:first-child, h3:first-child { margin-top: 0; }
+
+/* a:link beats a plain element selector, and Gutenberg styles links as violet
+   or blue by default. */
+a, a:link, a:visited {
+  color: var(--gr-accent) !important;
+  background-color: transparent !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--gr-accent) 40%, transparent);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.15s ease;
+}
+a:hover {
+  text-decoration-color: var(--gr-accent);
+  background-color: transparent !important;
+}
+
+/* Gutenberg's own <p class="toc"> is a grey box at 60% width, which collapses
+   into an unreadable column on a phone. Present it as a plain contents list. */
+.toc {
+  max-width: none;
+  margin: 1.6em 0 2em;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.pagenum {
+  background: transparent !important;
+  color: color-mix(in srgb, var(--gr-fg) 55%, transparent) !important;
+}
+
 img { max-width: 100% !important; height: auto !important; }
-figure { max-width: 100%; }
-pre { white-space: pre-wrap; overflow-wrap: break-word; }
-table { max-width: 100%; }
-hr { border-color: color-mix(in srgb, var(--gr-fg) 18%, transparent); }
-::selection { background: color-mix(in srgb, var(--gr-accent) 22%, transparent); }
-h1, h2, h3 { scroll-margin-top: 18px; }
+figure, .figcenter, .figleft, .figright { max-width: 100%; margin: 1.6em 0; }
+.figcenter { text-align: center; }
+figure img, .figcenter img { margin-left: auto; margin-right: auto; }
+
+ol, ul { margin: 1em 0 1.15em; padding-left: 1.5em; }
+li { margin: 0.3em 0; }
+li p { margin-bottom: 0.5em; }
+
+dl { margin: 1.2em 0; }
+dt { font-weight: 600; }
+dd { margin: 0 0 0.6em 1.25em; }
+
+blockquote {
+  margin: 1.5em 0;
+  padding: 0.1em 0 0.1em 1.05em;
+  border-left: 2px solid color-mix(in srgb, var(--gr-accent) 45%, transparent);
+  font-style: italic;
+  color: color-mix(in srgb, var(--gr-fg) 88%, transparent);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  padding: 0.8em 1em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--gr-fg) 6%, transparent);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+code, kbd, samp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
+
+table {
+  max-width: 100%;
+  margin: 1.6em auto;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+td, th {
+  padding: 0.4em 0.7em;
+  border-color: color-mix(in srgb, var(--gr-fg) 22%, transparent) !important;
+  vertical-align: top;
+}
+th { font-weight: 600; background: color-mix(in srgb, var(--gr-fg) 5%, transparent); }
+
+hr, hr.full {
+  width: 32%;
+  margin: 2.4em auto;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--gr-fg) 24%, transparent);
+}
+
+sup, sub { font-size: 0.7em; line-height: 0; }
+small { font-size: 0.84em; }
+::selection { background: color-mix(in srgb, var(--gr-accent) 24%, transparent); }
+h1, h2, h3, h4, h5, h6 { scroll-margin-top: 24px; }
 .gr-flash { animation: gr-flash 2.8s ease-out; }
 @keyframes gr-flash {
   0%, 45% { background: color-mix(in srgb, var(--gr-accent) 24%, transparent); }
   100% { background: transparent; }
 }
 .gr-attribution {
-  margin-top: 68px;
-  padding-top: 18px;
+  margin-top: 72px;
+  padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--gr-fg) 16%, transparent);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 0.7em;
-  line-height: 1.5;
+  line-height: 1.55;
   text-align: center;
-  opacity: 0.68;
+  opacity: 0.66;
 }
 .gr-attribution p { margin: 0; }
-.gr-attribution a { color: inherit; }
+.gr-attribution a { color: inherit !important; }
 @media (max-width: 640px) {
-  body { padding: 26px 18px 68px !important; }
+  body { padding: 28px 20px 72px !important; }
 }
 `;

@@ -195,7 +195,7 @@ export function applyTheme(theme) {
     /* ignore */
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === 'dark' ? '#111614' : '#f3f5f2';
+  if (meta) meta.content = theme === 'dark' ? '#0b1210' : '#f4f7f4';
   document.dispatchEvent(new CustomEvent('gr:theme', { detail: theme }));
 }
 export function initTheme() {
@@ -208,19 +208,31 @@ export function initTheme() {
 
 export function initChrome() {
   initTheme();
-  const header = $('.site-header');
+  initPwa();
+  const header = $('[data-header]');
   if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
-  // A single delegated handler keeps cover fallbacks working for all renders.
+  // Single delegated handlers keep cover fallbacks working for all renders.
   document.addEventListener(
     'error',
     (event) => {
       const img = event.target;
       if (img instanceof HTMLImageElement && img.classList.contains('cover-img')) {
         img.closest('.cover')?.classList.add('is-fallback');
+        return;
+      }
+    },
+    true
+  );
+  document.addEventListener(
+    'load',
+    (event) => {
+      const img = event.target;
+      if (img instanceof HTMLImageElement && img.classList.contains('cover-img')) {
+        img.closest('.cover')?.classList.add('is-loaded');
       }
     },
     true
@@ -231,7 +243,8 @@ export function toast(message, actionLabel, onAction) {
   let host = $('.toast-host');
   if (!host) {
     host = document.createElement('div');
-    host.className = 'toast-host';
+    host.className =
+      'toast-host fixed bottom-24 left-1/2 z-[100] flex w-[min(420px,calc(100%-2rem))] -translate-x-1/2 flex-col gap-2 pointer-events-none lg:bottom-6';
     document.body.append(host);
   }
   const el = document.createElement('div');
@@ -255,6 +268,75 @@ export function toast(message, actionLabel, onAction) {
     el.classList.add('is-leaving');
     setTimeout(() => el.remove(), 220);
   }, actionLabel ? 8000 : 3600);
+}
+
+/* ---------------- PWA: service worker + install ---------------- */
+
+let pwaStarted = false;
+
+export function initPwa() {
+  if (pwaStarted) return;
+  pwaStarted = true;
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {
+        /* Installing is optional: the site works normally without it. */
+      });
+    });
+  }
+
+  const buttons = $$('[data-install]');
+  if (!buttons.length) return;
+
+  const standalone = () =>
+    matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const show = () =>
+    buttons.forEach((btn) => {
+      btn.classList.remove('hidden');
+      btn.classList.add('inline-flex');
+    });
+  const hide = () =>
+    buttons.forEach((btn) => {
+      btn.classList.add('hidden');
+      btn.classList.remove('inline-flex');
+    });
+
+  const isIOS =
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (standalone()) hide();
+  else if (isIOS) show();
+
+  let prompt = null;
+  addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    prompt = event;
+    if (!standalone()) show();
+  });
+  addEventListener('appinstalled', () => {
+    prompt = null;
+    hide();
+    toast('GutenReader is installed. It now opens like an app.');
+  });
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', async () => {
+      if (prompt) {
+        prompt.prompt();
+        const choice = await prompt.userChoice.catch(() => ({}));
+        if (choice.outcome === 'accepted') hide();
+        prompt = null;
+        return;
+      }
+      toast(
+        isIOS
+          ? 'Tap Share, then “Add to Home Screen”.'
+          : 'Open your browser menu and choose “Install app”.'
+      );
+    });
+  }
 }
 
 /* ---------------- Catalogue data ---------------- */

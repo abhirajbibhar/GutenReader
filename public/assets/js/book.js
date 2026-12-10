@@ -49,7 +49,7 @@ function renderBook(book) {
   const subjects = book.subjects
     .map(
       (subject) =>
-        `<a class="chip" href="catalog.html?subject=${encodeURIComponent(subject)}">${escapeHtml(subject)}</a>`
+        `<a class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:border-accent/40 hover:text-accent" href="catalog.html?subject=${encodeURIComponent(subject)}">${escapeHtml(subject)}</a>`
     )
     .join('');
 
@@ -58,53 +58,55 @@ function renderBook(book) {
 
   const readLabel = resumePct > 2 ? `Continue reading · ${resumePct}%` : 'Read online';
   const readButton = isText
-    ? `<a class="btn btn-primary" href="${readerUrl(book.id)}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+    ? `<a class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover active:scale-[0.98]" href="${readerUrl(book.id)}">
+        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
         ${readLabel}
       </a>`
     : '';
 
   const ebookLinks = isText
-    ? `<a class="btn btn-outline" href="${epubUrl(book.id)}">Download EPUB</a>
-       <a class="btn btn-ghost" href="${textUrl(book.id)}">Plain text</a>`
+    ? `<a class="inline-flex h-11 items-center justify-center rounded-xl border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition hover:border-ink-soft" href="${epubUrl(book.id)}">Download EPUB</a>
+       <a class="inline-flex h-11 items-center justify-center rounded-xl px-3 text-sm font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="${textUrl(book.id)}">Plain text</a>`
     : '';
 
   const notice = isText
     ? ''
-    : `<div class="notice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
+    : `<div class="mt-5 flex gap-3 rounded-2xl border border-line bg-surface p-4 text-sm text-ink-soft">
+        <svg class="mt-0.5 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>
         <div>This catalogue entry is <strong>${escapeHtml(typeLabel(book.type))}</strong>, not a text. The online reader works with text editions — use the Project Gutenberg page for this item.</div>
       </div>`;
 
-  view.innerHTML = `<div class="book-hero">
-    <div class="book-cover-col">
-      ${coverHTML(book.id, book.title, { eager: true })}
+  view.innerHTML = `<div class="grid grid-cols-[minmax(0,6.75rem)_minmax(0,1fr)] gap-x-5 gap-y-7 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-x-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-x-12">
+    <div class="col-start-1 row-start-1 w-full self-start sm:row-span-2">
+      ${coverHTML(book.id, book.title, { eager: true, className: 'shadow-lift' })}
     </div>
-    <div class="book-info">
-      <p class="eyebrow">Project Gutenberg eBook #${book.id}</p>
-      <h1>${escapeHtml(book.title)}</h1>
-      <p class="book-author">${knownAuthor ? `by <a href="${authorHref}">${escapeHtml(book.author)}</a>` : 'Author unknown'}</p>
-      <div class="book-subjects">${subjects || '<span class="muted text-sm">No subjects listed</span>'}</div>
-      <div class="book-actions">
+    <div class="col-start-2 row-start-1 min-w-0 self-center sm:self-start">
+      <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-accent sm:text-[11px]">Project Gutenberg eBook #${book.id}</p>
+      <h1 class="mt-2 text-[clamp(1.5rem,4.4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-balance">${escapeHtml(book.title)}</h1>
+      <p class="mt-2 text-[15px] text-ink-soft sm:text-base">${knownAuthor ? `by <a class="text-accent underline decoration-1 underline-offset-4" href="${authorHref}">${escapeHtml(book.author)}</a>` : 'Author unknown'}</p>
+    </div>
+    <div class="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-2">
+      <div class="flex flex-wrap gap-2">${subjects || '<span class="text-[13px] text-muted">No subjects listed</span>'}</div>
+      <div class="mt-5 flex flex-wrap gap-2.5">
         ${readButton}
         ${ebookLinks}
-        <a class="btn btn-ghost" href="${gutenbergBook(book.id)}" rel="noopener">Gutenberg page ↗</a>
+        <a class="inline-flex h-11 items-center justify-center rounded-xl px-3 text-sm font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="${gutenbergBook(book.id)}" rel="noopener">Gutenberg page ↗</a>
       </div>
-      <p class="book-read-note">${isText ? 'Reads in your browser. Downloads are served by Project Gutenberg.' : 'Details and formats are on Project Gutenberg.'}</p>
+      <p class="mt-3 text-[13px] text-muted">${isText ? 'Reads in your browser. Downloads are served by Project Gutenberg.' : 'Details and formats are on Project Gutenberg.'}</p>
       ${notice}
-      <dl class="book-meta-grid">
-        <div class="book-meta-item"><dt>Added to Gutenberg</dt><dd>${escapeHtml(formatDate(book.date))}</dd></div>
-        <div class="book-meta-item"><dt>Language</dt><dd>${escapeHtml(languageLabel(book.lang))}</dd></div>
-        <div class="book-meta-item"><dt>Type</dt><dd>${escapeHtml(typeLabel(book.type))}</dd></div>
-        <div class="book-meta-item"><dt>Collection</dt><dd>${escapeHtml(LCC_NAMES[book.lcc] || 'Unclassified')}</dd></div>
-        <div class="book-meta-item"><dt>Book ID</dt><dd><a href="${gutenbergBook(book.id)}" rel="noopener">#${book.id} ↗</a></dd></div>
-        <div class="book-meta-item"><dt>Rights</dt><dd>Public domain in the US</dd></div>
+      <dl class="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        <div class="bg-surface px-4 py-3"><dt class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Added to Gutenberg</dt><dd class="mt-1 text-sm text-ink-soft">${escapeHtml(formatDate(book.date))}</dd></div>
+        <div class="bg-surface px-4 py-3"><dt class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Language</dt><dd class="mt-1 text-sm text-ink-soft">${escapeHtml(languageLabel(book.lang))}</dd></div>
+        <div class="bg-surface px-4 py-3"><dt class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Type</dt><dd class="mt-1 text-sm text-ink-soft">${escapeHtml(typeLabel(book.type))}</dd></div>
+        <div class="bg-surface px-4 py-3"><dt class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Collection</dt><dd class="mt-1 text-sm text-ink-soft">${escapeHtml(LCC_NAMES[book.lcc] || 'Unclassified')}</dd></div>
+        <div class="bg-surface px-4 py-3"><dt class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Book ID</dt><dd class="mt-1 text-sm text-ink-soft"><a class="text-accent underline decoration-1 underline-offset-2" href="${gutenbergBook(book.id)}" rel="noopener">#${book.id} ↗</a></dd></div>
+        <div class="bg-surface px-4 py-3"><dt class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">Rights</dt><dd class="mt-1 text-sm text-ink-soft">Public domain in the US</dd></div>
       </dl>
     </div>
   </div>
-  <section class="book-section">
-    <div class="book-section-head"><h2>About this edition</h2></div>
-    <p class="book-description">
+  <section class="mt-14 sm:mt-16">
+    <div class="mb-4"><h2 class="text-2xl">About this edition</h2></div>
+    <p class="max-w-[74ch] text-base leading-7 text-ink-soft">
       ${escapeHtml(book.title)}${book.author && book.author !== 'Unknown' ? ` by ${escapeHtml(book.author)}` : ''} is part of the
       Project Gutenberg library${year ? `, first released there on ${escapeHtml(formatDate(book.date))}` : ''}.
       GutenReader displays the text published by Project Gutenberg and keeps your reading position on this device only.
@@ -135,12 +137,12 @@ async function loadRelated(book) {
   const card = (b) => {
     const related = bookFromCatalog(catalog, b);
     const year = related.date ? String(Math.floor(related.date / 10000)) : '';
-    return `<a class="book-card" href="${bookUrl(related.id)}">
-      ${coverHTML(related.id, related.title)}
-      <div class="book-card-body">
-        <h3 class="book-card-title">${escapeHtml(related.title)}</h3>
-        <p class="book-card-author">${escapeHtml(related.author)}</p>
-        ${year ? `<p class="book-card-meta">${year}</p>` : ''}
+    return `<a class="group block min-w-0" href="${bookUrl(related.id)}">
+      ${coverHTML(related.id, related.title, { className: 'group-hover:-translate-y-1 group-hover:shadow-lift' })}
+      <div class="pt-3">
+        <h3 class="line-clamp-2 text-sm font-semibold leading-snug transition group-hover:text-accent">${escapeHtml(related.title)}</h3>
+        <p class="mt-0.5 truncate text-[13px] text-muted">${escapeHtml(related.author)}</p>
+        <p class="mt-0.5 flex items-center gap-1.5 text-xs text-muted">${escapeHtml(languageLabel(related.lang))}${year ? `<span class="opacity-50">·</span>${year}` : ''}</p>
       </div>
     </a>`;
   };
@@ -154,11 +156,11 @@ async function loadRelated(book) {
       .sort((a, b) => catalog.titleSort[catalog.byId.get(a[0])].localeCompare(catalog.titleSort[catalog.byId.get(b[0])]))
       .slice(0, 8);
     if (sameAuthor.length) {
-      sections.push(`<div class="book-section-head">
-          <h2>More by ${escapeHtml(book.author)}</h2>
-          <a class="section-link" href="catalog.html?author=${encodeURIComponent(book.author)}">All ${sameAuthor.length >= 8 ? 'books' : 'titles'} →</a>
+      sections.push(`<div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+          <h2 class="text-2xl">More by ${escapeHtml(book.author)}</h2>
+          <a class="text-sm font-semibold text-accent transition hover:underline" href="catalog.html?author=${encodeURIComponent(book.author)}">All ${sameAuthor.length >= 8 ? 'books' : 'titles'} →</a>
         </div>
-        <div class="book-grid">${sameAuthor.map(card).join('')}</div>`);
+        <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4">${sameAuthor.map(card).join('')}</div>`);
     }
   }
 
@@ -174,17 +176,17 @@ async function loadRelated(book) {
       }
       const picks = similar.slice(0, 8);
       if (picks.length) {
-        sections.push(`<div class="book-section-head">
-            <h2>More from ${escapeHtml(subject)}</h2>
-            <a class="section-link" href="catalog.html?subject=${encodeURIComponent(subject)}">Browse the subject →</a>
+        sections.push(`<div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h2 class="text-2xl">More from ${escapeHtml(subject)}</h2>
+            <a class="text-sm font-semibold text-accent transition hover:underline" href="catalog.html?subject=${encodeURIComponent(subject)}">Browse the subject →</a>
           </div>
-          <div class="book-grid">${picks.map(card).join('')}</div>`);
+          <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4">${picks.map(card).join('')}</div>`);
       }
     }
   }
 
   if (sections.length) {
-    slot.innerHTML = sections.map((section) => `<section class="book-section">${section}</section>`).join('');
+    slot.innerHTML = sections.map((section) => `<section class="mt-14 sm:mt-16">${section}</section>`).join('');
     slot.hidden = false;
   }
 }
@@ -192,10 +194,10 @@ async function loadRelated(book) {
 function missing(message) {
   document.title = 'Book not found — GutenReader';
   $('[data-breadcrumb]').innerHTML = `<a href="index.html">Home</a><span class="sep">/</span><a href="catalog.html">Catalogue</a><span class="sep">/</span><span>Not found</span>`;
-  view.innerHTML = `<div class="no-results">
-    <h2>We couldn't open that book</h2>
-    <p>${escapeHtml(message)} It may not be part of the Gutenberg catalogue, or the link may be mistyped.</p>
-    <a class="btn btn-primary" href="catalog.html">Browse the catalogue</a>
+  view.innerHTML = `<div class="mx-auto max-w-lg rounded-3xl border border-dashed border-line-strong px-6 py-14 text-center">
+    <h2 class="text-2xl">We couldn't open that book</h2>
+    <p class="mx-auto mt-2 max-w-sm text-sm text-muted">${escapeHtml(message)} It may not be part of the Gutenberg catalogue, or the link may be mistyped.</p>
+    <a class="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover" href="catalog.html">Browse the catalogue</a>
   </div>`;
   relatedHost.remove();
 }

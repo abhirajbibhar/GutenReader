@@ -2,65 +2,80 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f5f2">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f4">
   <title>Catalogue — GutenReader</title>
   <meta name="description" content="Browse and search every book in the Project Gutenberg catalogue. Filter by language, subject, type and year; switch between card and table views.">
   <meta property="og:title" content="The complete Gutenberg catalogue — GutenReader">
   <meta property="og:description" content="Search and filter 80,000 free public-domain books, then read them in your browser.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="GutenReader">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GutenReader">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
   <script src="assets/js/theme.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="min-h-dvh bg-bg pb-20 lg:pb-0">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="GutenReader home">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
-        <span>Guten<span class="brand-dot">Reader</span></span>
+  <header data-header class="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-xl transition-colors data-scrolled:border-line">
+    <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
+      <a class="inline-flex shrink-0 items-center gap-2 font-serif text-lg font-bold tracking-tight" href="index.html" aria-label="GutenReader home">
+        <svg class="size-6 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+        <span>Guten<span class="text-accent">Reader</span></span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="catalog.html" aria-current="page">Catalogue</a>
-        <a href="about.html">About</a>
+      <nav class="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <a class="rounded-full bg-accent-soft px-3.5 py-2 text-sm font-semibold text-accent" href="catalog.html" aria-current="page">Catalogue</a>
+        <a class="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="about.html">About</a>
       </nav>
-      <div class="header-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <div class="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-2">
+        <button class="hidden items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3 py-2 text-xs font-semibold text-ink shadow-sm transition hover:border-ink-soft" type="button" data-install>
+          <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>
+          Install
+        </button>
+        <button class="inline-grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-surface-2 hover:text-ink" type="button" data-theme-toggle aria-label="Switch colour theme">
+          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
-      <div class="container">
-        <p class="eyebrow">Project Gutenberg catalogue</p>
-        <h1>The whole library,<br>in one place.</h1>
-        <p>Every title in Project Gutenberg's public catalogue. Filter it down, sort it your way, then open a book to read.</p>
-        <div class="page-head-meta" data-head-meta></div>
+    <section class="border-b border-line pt-8">
+      <div class="mx-auto w-full max-w-6xl px-4 pb-6 pt-2 sm:px-6">
+        <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent shadow-sm">
+          <span class="size-1.5 rounded-full bg-accent"></span>
+          Project Gutenberg catalogue
+        </p>
+        <h1 class="mt-5 text-[clamp(2rem,4.6vw,3.4rem)] font-semibold tracking-[-0.03em] text-balance">The whole library, in one place.</h1>
+        <p class="mt-3 max-w-2xl text-sm text-muted sm:text-base">Every title in Project Gutenberg's public catalogue. Filter it down, sort it your way, then open a book to read.</p>
+        <div class="mt-4 flex flex-wrap gap-2" data-head-meta></div>
       </div>
     </section>
 
-    <div class="catalog-searchbar">
-      <div class="container inner">
-        <form class="catalog-search input-inline" data-search-form role="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-          <input type="search" name="q" placeholder="Search titles, authors or subjects…" autocomplete="off" spellcheck="false" aria-label="Search the catalogue" data-catalog-input>
-          <button class="clear-q" type="button" aria-label="Clear search" data-clear-q hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    <div class="catalog-searchbar sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur-xl">
+      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-4 py-3 sm:px-6">
+        <form class="relative flex h-11 min-w-0 flex-1 basis-full items-center gap-2 rounded-xl border border-line-strong bg-surface px-3.5 transition focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/15 sm:basis-auto md:max-w-xl" data-search-form role="search">
+          <svg class="size-5 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input class="h-full w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-muted" type="search" name="q" placeholder="Search titles, authors or subjects…" autocomplete="off" spellcheck="false" aria-label="Search the catalogue" data-catalog-input>
+          <button class="grid size-6 shrink-0 place-items-center rounded-md text-muted transition hover:bg-surface-2 hover:text-ink" type="button" aria-label="Clear search" data-clear-q hidden>
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
           </button>
-          <button class="visually-hidden" type="submit">Search</button>
+          <button class="sr-only" type="submit">Search</button>
         </form>
-        <div class="toolbar-right">
-          <button class="btn btn-outline filter-toggle" type="button" data-open-filters>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
-            Filters <span class="badge" data-filter-count>0</span>
+        <div class="ml-auto flex w-full items-center gap-2 sm:w-auto">
+          <button class="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl border border-line-strong bg-surface px-3.5 text-sm font-medium text-ink shadow-sm transition hover:border-ink-soft lg:hidden" type="button" data-open-filters>
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            Filters
+            <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-surface-2 px-1.5 text-[11px] font-semibold text-ink-soft" data-filter-count>0</span>
           </button>
-          <select class="select sort-select" data-sort aria-label="Sort results">
+          <select class="h-11 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink outline-none transition focus:border-accent sm:flex-none" data-sort aria-label="Sort results">
             <option value="relevance:">Best match</option>
             <option value="title:asc">Title A–Z</option>
             <option value="title:desc">Title Z–A</option>
@@ -70,139 +85,171 @@
             <option value="newest:asc">Oldest first</option>
             <option value="id:asc">Book ID</option>
           </select>
-          <div class="segmented" role="group" aria-label="Results view">
-            <button type="button" data-view="grid" aria-pressed="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
-              <span>Cards</span>
+          <div class="inline-flex h-11 shrink-0 items-center gap-1 rounded-xl border border-line bg-surface-2 p-1" role="group" aria-label="Results view">
+            <button class="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted transition aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm" type="button" data-view="grid" aria-pressed="true">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+              <span class="hidden sm:inline">Cards</span>
             </button>
-            <button type="button" data-view="table" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-              <span>Table</span>
+            <button class="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted transition aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-sm" type="button" data-view="table" aria-pressed="false">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <span class="hidden sm:inline">Table</span>
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="container catalog-layout">
-      <aside class="filters" id="filters" aria-label="Filter the catalogue">
-        <div class="filters-head">
-          <h2>Filter</h2>
-          <div class="filters-head-actions">
-            <button class="btn btn-ghost btn-sm" type="button" data-clear-all>Clear all</button>
-            <button class="icon-btn filters-close" type="button" data-close-filters aria-label="Close filters">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    <div class="mx-auto grid w-full max-w-6xl gap-8 px-4 py-6 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:py-8">
+      <aside id="filters" class="fixed inset-y-0 left-0 z-[80] w-[min(88vw,22rem)] -translate-x-full overflow-y-auto overscroll-contain rounded-r-2xl border-r border-line bg-surface px-5 pb-0 pt-5 shadow-float transition-[transform,visibility] duration-200 [scrollbar-width:thin] invisible data-[open=true]:visible data-[open=true]:translate-x-0 lg:sticky lg:top-36 lg:z-0 lg:h-[calc(100dvh-10.5rem)] lg:w-auto lg:translate-x-0 lg:overflow-y-auto lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:visible" aria-label="Filter the catalogue">
+        <div class="sticky top-0 z-10 -mx-5 -mt-5 mb-4 flex items-center justify-between gap-3 border-b border-line bg-surface px-5 py-4 lg:static lg:mx-0 lg:mt-0 lg:mb-4 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0">
+          <h2 class="text-base font-semibold">Filter</h2>
+          <div class="flex items-center gap-2">
+            <button class="rounded-lg px-2 py-1 text-xs font-medium text-muted transition hover:bg-surface-2 hover:text-ink" type="button" data-clear-all>Clear all</button>
+            <button class="inline-grid size-9 place-items-center rounded-xl text-ink-soft transition hover:bg-surface-2 hover:text-ink lg:hidden" type="button" data-close-filters aria-label="Close filters">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
             </button>
           </div>
         </div>
 
-        <div class="filter-group">
-          <div class="filter-group-head"><h3>Search in</h3></div>
-          <select class="select" data-scope aria-label="Search within">
+        <div class="border-b border-line py-4 first:pt-0 last:border-0">
+          <div class="mb-3 flex items-center justify-between gap-3"><h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Search in</h3></div>
+          <select class="h-10 w-full rounded-xl border border-line-strong bg-surface px-3 text-[13px] text-ink outline-none transition focus:border-accent" data-scope aria-label="Search within">
             <option value="all">Everything</option>
             <option value="title">Titles only</option>
             <option value="author">Authors only</option>
             <option value="subject">Subjects only</option>
           </select>
-          <p class="filter-hint">Book IDs are always searched.</p>
+          <p class="mt-2 text-xs leading-relaxed text-muted">Book IDs are always searched.</p>
         </div>
 
-        <div class="filter-group">
-          <div class="filter-group-head"><h3>Type</h3><button type="button" data-clear="types">Reset</button></div>
-          <div data-types></div>
-          <p class="filter-hint">No selection means every type.</p>
-        </div>
-
-        <div class="filter-group">
-          <div class="filter-group-head"><h3>Language</h3><button type="button" data-clear="langs">Reset</button></div>
-          <div class="filter-scroll" data-languages></div>
-        </div>
-
-        <div class="filter-group">
-          <div class="filter-group-head"><h3>Subject</h3><button type="button" data-clear="subjects">Reset</button></div>
-          <input class="input filter-search" type="search" placeholder="Find a subject…" aria-label="Find a subject" data-subject-filter>
-          <div class="filter-scroll" data-subjects></div>
-        </div>
-
-        <div class="filter-group">
-          <div class="filter-group-head"><h3>Collection</h3><button type="button" data-clear="lcc">Reset</button></div>
-          <div class="filter-scroll" data-lcc></div>
-        </div>
-
-        <div class="filter-group">
-          <div class="filter-group-head"><h3>Added to Gutenberg</h3><button type="button" data-clear="years">Reset</button></div>
-          <div class="range-row">
-            <input class="input" type="number" inputmode="numeric" placeholder="From" aria-label="Earliest year added" data-year-from>
-            <span>–</span>
-            <input class="input" type="number" inputmode="numeric" placeholder="To" aria-label="Latest year added" data-year-to>
+        <div class="border-b border-line py-4">
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Type</h3>
+            <button class="text-xs text-muted underline decoration-1 underline-offset-2 transition hover:text-accent" type="button" data-clear="types">Reset</button>
           </div>
-          <p class="filter-hint" data-year-hint></p>
+          <div data-types></div>
+          <p class="mt-2 text-xs leading-relaxed text-muted">No selection means every type.</p>
         </div>
 
-        <div class="filter-actions">
-          <button class="btn btn-primary btn-block" type="button" data-close-filters>Show results</button>
+        <div class="border-b border-line py-4">
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Language</h3>
+            <button class="text-xs text-muted underline decoration-1 underline-offset-2 transition hover:text-accent" type="button" data-clear="langs">Reset</button>
+          </div>
+          <div class="max-h-56 overflow-y-auto pr-1 [scrollbar-width:thin]" data-languages></div>
+        </div>
+
+        <div class="border-b border-line py-4">
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Subject</h3>
+            <button class="text-xs text-muted underline decoration-1 underline-offset-2 transition hover:text-accent" type="button" data-clear="subjects">Reset</button>
+          </div>
+          <input class="mb-2 h-10 w-full rounded-xl border border-line-strong bg-surface px-3 text-[13px] text-ink outline-none transition placeholder:text-muted focus:border-accent" type="search" placeholder="Find a subject…" aria-label="Find a subject" data-subject-filter>
+          <div class="max-h-56 overflow-y-auto pr-1 [scrollbar-width:thin]" data-subjects></div>
+        </div>
+
+        <div class="border-b border-line py-4">
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Collection</h3>
+            <button class="text-xs text-muted underline decoration-1 underline-offset-2 transition hover:text-accent" type="button" data-clear="lcc">Reset</button>
+          </div>
+          <div class="max-h-56 overflow-y-auto pr-1 [scrollbar-width:thin]" data-lcc></div>
+        </div>
+
+        <div class="py-4">
+          <div class="mb-2 flex items-center justify-between gap-3">
+            <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Added to Gutenberg</h3>
+            <button class="text-xs text-muted underline decoration-1 underline-offset-2 transition hover:text-accent" type="button" data-clear="years">Reset</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <input class="h-10 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 text-[13px] text-ink outline-none transition placeholder:text-muted focus:border-accent" type="number" inputmode="numeric" placeholder="From" aria-label="Earliest year added" data-year-from>
+            <span class="text-xs text-muted">–</span>
+            <input class="h-10 min-w-0 flex-1 rounded-xl border border-line-strong bg-surface px-3 text-[13px] text-ink outline-none transition placeholder:text-muted focus:border-accent" type="number" inputmode="numeric" placeholder="To" aria-label="Latest year added" data-year-to>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-muted" data-year-hint></p>
+        </div>
+
+        <div class="sticky bottom-0 -mx-5 -mb-5 mt-1 border-t border-line bg-surface px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 lg:hidden">
+          <button class="inline-flex h-11 w-full items-center justify-center rounded-xl bg-accent text-sm font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover" type="button" data-close-filters>Show results</button>
         </div>
       </aside>
-      <div class="filters-backdrop" data-filters-backdrop></div>
+      <div class="fixed inset-0 z-[75] bg-black/40 opacity-0 pointer-events-none transition-opacity data-[open=true]:pointer-events-auto data-[open=true]:opacity-100 lg:hidden" data-filters-backdrop></div>
 
-      <section class="results" aria-label="Catalogue results">
-        <div class="results-head">
-          <p class="results-count" data-results-count aria-live="polite">Loading the catalogue…</p>
-          <div class="results-actions">
+      <section class="results min-w-0" aria-label="Catalogue results">
+        <div class="mb-4 flex min-h-6 flex-wrap items-baseline justify-between gap-3">
+          <p class="results-count text-sm text-muted" data-results-count aria-live="polite">Loading the catalogue…</p>
+          <div class="flex items-center gap-2 text-xs text-muted">
             <label for="page-size">Per page</label>
-            <select class="select size-select" id="page-size" data-size>
+            <select class="h-9 rounded-lg border border-line-strong bg-surface px-2.5 text-xs text-ink outline-none transition focus:border-accent" id="page-size" data-size>
               <option value="24">24</option>
               <option value="48">48</option>
               <option value="96">96</option>
             </select>
           </div>
         </div>
-        <div class="active-filters" data-active-filters></div>
+        <div class="mb-5 flex flex-wrap gap-2 empty:hidden" data-active-filters></div>
         <div data-results-view aria-busy="true">
-          <div class="load-state">
-            <div class="book-spinner"></div>
+          <div class="grid place-items-center gap-3 px-5 py-16 text-center text-sm text-muted">
+            <div class="size-6 animate-spin rounded-full border-2 border-line-strong border-t-accent"></div>
             <p data-load-text>Loading 80,000 books…</p>
-            <div class="progress-line"><span data-progress></span></div>
+            <div class="h-1 w-[min(280px,80%)] overflow-hidden rounded-full bg-surface-2"><span class="block h-full w-0 bg-accent transition-[width] duration-200" data-progress></span></div>
           </div>
         </div>
-        <nav class="pager" data-pager aria-label="Pagination" hidden></nav>
+        <nav class="mt-8 flex flex-wrap items-center justify-center gap-1.5" data-pager aria-label="Pagination" hidden></nav>
       </section>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+  <footer class="mt-16 border-t border-line bg-bg-soft pb-28 pt-12 text-sm text-muted lg:pb-8">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.4fr] lg:gap-12">
         <div>
-          <a class="brand footer-brand" href="index.html">
-            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
-            <span>Guten<span class="brand-dot">Reader</span></span>
+          <a class="mb-3 inline-flex items-center gap-2 font-serif text-lg font-bold tracking-tight text-ink" href="index.html">
+            <svg class="size-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+            <span>Guten<span class="text-accent">Reader</span></span>
           </a>
-          <p>A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
+          <p class="max-w-sm">A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
         </div>
         <div>
-          <h2>Browse</h2>
-          <div class="footer-links">
-            <a href="catalog.html">All books</a>
-            <a href="catalog.html?sort=newest">Recently added</a>
-            <a href="catalog.html?lang=fr">Books in French</a>
-            <a href="catalog.html?lang=de">Books in German</a>
+          <h2 class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Browse</h2>
+          <div class="grid gap-2">
+            <a class="transition hover:text-accent" href="catalog.html">All books</a>
+            <a class="transition hover:text-accent" href="catalog.html?sort=newest">Recently added</a>
+            <a class="transition hover:text-accent" href="catalog.html?lang=fr">Books in French</a>
+            <a class="transition hover:text-accent" href="catalog.html?lang=de">Books in German</a>
           </div>
         </div>
         <div>
-          <h2>About</h2>
-          <p>Texts come from <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
+          <h2 class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">About</h2>
+          <p class="max-w-sm">Texts come from <a class="text-accent underline decoration-1 underline-offset-2" href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-xs">
         <span>© <span data-year>2026</span> GutenReader</span>
         <span>Free to read. Free to share.</span>
       </div>
     </div>
   </footer>
 
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-20px_rgba(16,32,26,0.4)] backdrop-blur-xl lg:hidden" aria-label="Primary">
+    <div class="mx-auto grid max-w-md grid-cols-3 px-2">
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="index.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg></span>
+        Home
+      </a>
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="catalog.html" aria-current="page">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6Z"/></svg></span>
+        Catalogue
+      </a>
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="about.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span>
+        About
+      </a>
+    </div>
+  </nav>
+
   <noscript>
-    <div class="load-state">GutenReader needs JavaScript to search and read books.</div>
+    <div class="grid place-items-center px-5 py-16 text-center text-sm text-muted">GutenReader needs JavaScript to search and read books.</div>
   </noscript>
   <script type="module" src="assets/js/catalog-page.js"></script>
 </body>

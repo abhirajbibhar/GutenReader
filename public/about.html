@@ -2,144 +2,183 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f5f2">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f4">
   <title>About — GutenReader</title>
   <meta name="description" content="GutenReader is a free, accountless reader for the Project Gutenberg catalogue. Learn where the texts come from, how privacy works, and why the app is built to last.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="GutenReader">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GutenReader">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
   <script src="assets/js/theme.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="min-h-dvh bg-bg pb-20 lg:pb-0">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="GutenReader home">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
-        <span>Guten<span class="brand-dot">Reader</span></span>
+  <header data-header class="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-xl transition-colors data-scrolled:border-line">
+    <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
+      <a class="inline-flex shrink-0 items-center gap-2 font-serif text-lg font-bold tracking-tight" href="index.html" aria-label="GutenReader home">
+        <svg class="size-6 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+        <span>Guten<span class="text-accent">Reader</span></span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="catalog.html">Catalogue</a>
-        <a href="about.html" aria-current="page">About</a>
+      <nav class="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <a class="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="catalog.html">Catalogue</a>
+        <a class="rounded-full bg-accent-soft px-3.5 py-2 text-sm font-semibold text-accent" href="about.html" aria-current="page">About</a>
       </nav>
-      <div class="header-actions">
-        <a class="icon-btn" href="catalog.html" aria-label="Search the catalogue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <div class="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-2">
+        <button class="hidden items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3 py-2 text-xs font-semibold text-ink shadow-sm transition hover:border-ink-soft" type="button" data-install>
+          <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>
+          Install
+        </button>
+        <a class="inline-grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="catalog.html" aria-label="Search the catalogue">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
         </a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <button class="inline-grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-surface-2 hover:text-ink" type="button" data-theme-toggle aria-label="Switch colour theme">
+          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="container about-page">
-      <div class="about-inner">
-        <p class="eyebrow">About GutenReader</p>
-        <h1>A library that asks nothing of you.</h1>
-        <p class="about-lede">No sign-up. No subscription. No algorithm deciding what you should read next. Just the Project Gutenberg catalogue, a good search box, and a quiet page to read on.</p>
+    <div class="mx-auto w-full max-w-3xl px-4 pt-10 sm:px-6 sm:pt-16">
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent shadow-sm">
+        <span class="size-1.5 rounded-full bg-accent"></span>
+        About GutenReader
+      </p>
+      <h1 class="mt-5 max-w-2xl text-[clamp(2rem,5vw,3.4rem)] font-semibold tracking-[-0.03em] text-balance">A library that asks nothing of you.</h1>
+      <p class="mt-4 max-w-2xl text-base text-ink-soft sm:text-lg">No sign-up. No subscription. No algorithm deciding what you should read next. Just the Project Gutenberg catalogue, a good search box, and a quiet page to read on.</p>
 
-        <div class="prose">
-          <h2>What this is</h2>
-          <p>GutenReader is an independent, browser-based reader for <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, the volunteer-run library that has been putting public-domain books online since 1971. It indexes every entry in Gutenberg's public catalogue — around 80,000 titles in more than fifty languages — and lets you search, filter and sort the whole thing.</p>
-          <p>You can read a book in the built-in reader, or download the EPUB or plain-text edition directly from Project Gutenberg. Nothing about the experience requires an account, and there is nowhere to sign in.</p>
+      <div class="prose mt-10">
+        <h2>What this is</h2>
+        <p>GutenReader is an independent, browser-based reader for <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, the volunteer-run library that has been putting public-domain books online since 1971. It indexes every entry in Gutenberg's public catalogue — around 80,000 titles in more than fifty languages — and lets you search, filter and sort the whole thing.</p>
+        <p>You can read a book in the built-in reader, or download the EPUB or plain-text edition directly from Project Gutenberg. Nothing about the experience requires an account, and there is nowhere to sign in.</p>
 
-          <h2>Where the books come from</h2>
-          <p>The catalogue data comes from Gutenberg's own <code>pg_catalog.csv</code> feed. The text you read is fetched from Gutenberg's servers through a small caching proxy and displayed in your browser. GutenReader does not host or alter the books; it is a reader, not a publisher.</p>
-          <p>Book covers and downloadable files are served by Project Gutenberg. Project Gutenberg is a trademark of the Project Gutenberg Literary Archive Foundation. GutenReader is not affiliated with or endorsed by it.</p>
+        <h2>Where the books come from</h2>
+        <p>The catalogue data comes from Gutenberg's own <code>pg_catalog.csv</code> feed. The text you read is fetched from Gutenberg's servers through a small caching proxy and displayed in your browser. GutenReader does not host or alter the books; it is a reader, not a publisher.</p>
+        <p>Book covers and downloadable files are served by Project Gutenberg. Project Gutenberg is a trademark of the Project Gutenberg Literary Archive Foundation. GutenReader is not affiliated with or endorsed by it.</p>
 
-          <h2>Privacy, plainly</h2>
-          <ul>
-            <li>No accounts, no email addresses, no passwords.</li>
-            <li>No analytics, advertising, tracking pixels or third-party cookies.</li>
-            <li>Your reading position, theme and type settings are stored in your browser's local storage on this device only. Clearing site data removes them.</li>
-            <li>Looking up a word sends just that word (and its language) from your browser to the Free Dictionary API (dictionaryapi.dev, built from Wiktionary). Only the word and its language are sent: not your address, the book or your reading position.</li>
-            <li>The site is served by Cloudflare, which processes standard request information to deliver pages. The reader proxy fetches text from gutenberg.org; no personal data is attached to those requests.</li>
-          </ul>
-          <p>Because there are no accounts, nobody — including us — can look up what you have been reading.</p>
+        <h2>Privacy, plainly</h2>
+        <ul>
+          <li>No accounts, no email addresses, no passwords.</li>
+          <li>No analytics, advertising, tracking pixels or third-party cookies.</li>
+          <li>Your reading position, theme and type settings are stored in your browser's local storage on this device only. Clearing site data removes them.</li>
+          <li>Looking up a word sends just that word (and its language) from your browser to the Free Dictionary API (dictionaryapi.dev, built from Wiktionary). Only the word and its language are sent: not your address, the book or your reading position.</li>
+          <li>The site is served by Cloudflare, which processes standard request information to deliver pages. The reader proxy fetches text from gutenberg.org; no personal data is attached to those requests.</li>
+        </ul>
+        <p>Because there are no accounts, nobody — including us — can look up what you have been reading.</p>
 
-          <h2>Why it looks so plain underneath</h2>
-          <p>GutenReader is deliberately small: static HTML and CSS, a little vanilla JavaScript, and one short Pages Function that proxies book text and caches it at the edge. There is no front-end framework and no runtime library to go out of date. The catalogue is rebuilt from Gutenberg's feed with a single dependency-free script. The aim is an app that still works in fifteen or twenty years, on whatever browser you happen to be using then.</p>
+        <h2>Why it looks so plain underneath</h2>
+        <p>GutenReader is deliberately small: static HTML, a Tailwind stylesheet built ahead of time, a little vanilla JavaScript, and one short Pages Function that proxies book text and caches it at the edge. There is no front-end framework and no runtime library to go out of date. The catalogue is rebuilt from Gutenberg's feed with a single dependency-free script. The aim is an app that still works in fifteen or twenty years, on whatever browser you happen to be using then.</p>
 
-          <h2>Public domain, not universal</h2>
-          <p>Project Gutenberg describes its collection as free of copyright restrictions in the United States. Copyright terms differ by country, so if you are outside the United States, check the rules where you live before downloading or redistributing a work.</p>
+        <h2>Public domain, not universal</h2>
+        <p>Project Gutenberg describes its collection as free of copyright restrictions in the United States. Copyright terms differ by country, so if you are outside the United States, check the rules where you live before downloading or redistributing a work.</p>
 
-          <div class="faq">
-            <h2>Questions</h2>
-            <details>
-              <summary>Do I need an account to read?</summary>
-              <p>No. There are no accounts at all. Open a book and read.</p>
-            </details>
-            <details>
-              <summary>Can I read offline?</summary>
-              <p>The catalogue is cached on your device after the first visit, so browsing and searching keep working with a poor connection. Book text is fetched when you open it. For true offline reading, download the EPUB from Project Gutenberg.</p>
-            </details>
-            <details>
-              <summary>Why is a book missing or incomplete?</summary>
-              <p>GutenReader only shows what is in Project Gutenberg's catalogue. If a book is absent there, it is absent here. Some very old entries have plain text but no HTML edition; the reader falls back to the text version automatically.</p>
-            </details>
-            <details>
-              <summary>How often is the catalogue updated?</summary>
-              <p>The catalogue feed changes as volunteers add and revise books. The bundled index is regenerated from Gutenberg's CSV periodically, and the build date is shown on the catalogue page.</p>
-            </details>
-            <details>
-              <summary>Do you track reading progress across devices?</summary>
-              <p>No. Progress is saved in your browser on this device. Nothing is uploaded, which also means it cannot follow you to another device.</p>
-            </details>
-            <details>
-              <summary>Can I copy a passage along with where it came from?</summary>
-              <p>Yes. Select a sentence or paragraph in the reader and copy it, or tap “Copy with source”. The copy includes the author, book, section, page number (when the edition has them) and links back to this exact spot in GutenReader and on Project Gutenberg. You can switch this off under Aa → Copy with source.</p>
-            </details>
-            <details>
-              <summary>How does the dictionary work?</summary>
-              <p>Select a word in the reader and choose “Define”. With the panel open, selecting another word looks it up straight away. You can copy any single definition or the whole entry. Definitions are in English plus a few other languages, and very old or rare words are sometimes missing, so there is always a link to Wiktionary.</p>
-            </details>
-            <details>
-              <summary>Can I use the app on my phone?</summary>
-              <p>Yes. The catalogue, reader and settings are designed for small screens first, including a bottom-sheet settings panel and an off-canvas table of contents.</p>
-            </details>
+        <div class="faq mt-10">
+          <h2 class="!mt-0">Questions</h2>
+          <details>
+            <summary>Do I need an account to read?</summary>
+            <p>No. There are no accounts at all. Open a book and read.</p>
+          </details>
+          <details>
+            <summary>Can I read offline?</summary>
+            <p>The catalogue is cached on your device after the first visit, and GutenReader can be installed as an app. Book text is fetched when you open it and kept for offline rereading. For permanent offline copies, download the EPUB from Project Gutenberg.</p>
+          </details>
+          <details>
+            <summary>Why is a book missing or incomplete?</summary>
+            <p>GutenReader only shows what is in Project Gutenberg's catalogue. If a book is absent there, it is absent here. Some very old entries have plain text but no HTML edition; the reader falls back to the text version automatically.</p>
+          </details>
+          <details>
+            <summary>How often is the catalogue updated?</summary>
+            <p>The catalogue feed changes as volunteers add and revise books. The bundled index is regenerated from Gutenberg's CSV periodically, and the build date is shown on the catalogue page.</p>
+          </details>
+          <details>
+            <summary>Do you track reading progress across devices?</summary>
+            <p>No. Progress is saved in your browser on this device. Nothing is uploaded, which also means it cannot follow you to another device.</p>
+          </details>
+          <details>
+            <summary>Can I copy a passage along with where it came from?</summary>
+            <p>Yes. Select a sentence or paragraph in the reader and copy it, or tap “Copy with source”. The copy includes the author, book, section, page number (when the edition has them) and links back to this exact spot in GutenReader and on Project Gutenberg. You can switch this off under Aa → Copy with source.</p>
+          </details>
+          <details>
+            <summary>How does the dictionary work?</summary>
+            <p>Select a word in the reader and choose “Define”. With the panel open, selecting another word looks it up straight away. You can copy any single definition or the whole entry. Definitions are in English plus a few other languages, and very old or rare words are sometimes missing, so there is always a link to Wiktionary.</p>
+          </details>
+          <details>
+            <summary>Can I use the app on my phone?</summary>
+            <p>Yes. The catalogue, reader and settings are designed for small screens first, with a bottom tab bar, a bottom-sheet settings panel and an off-canvas table of contents. You can also install GutenReader to your home screen or desktop.</p>
+          </details>
+        </div>
+
+      </div>
+
+      <div class="relative mt-14 overflow-hidden rounded-3xl border border-line bg-surface p-6 shadow-card sm:mt-16 sm:p-8">
+        <div class="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full bg-[radial-gradient(circle,var(--gr-accent-soft),transparent_70%)] opacity-80" aria-hidden="true"></div>
+        <div class="relative">
+          <h2 class="text-2xl">Start reading</h2>
+          <p class="mt-2 max-w-lg text-sm text-muted">Browse the catalogue or search for a title. If you are not sure where to begin, try <a class="font-medium text-accent underline decoration-1 underline-offset-2" href="catalog.html?q=Pride%20and%20Prejudice">Pride and Prejudice</a>, <a class="font-medium text-accent underline decoration-1 underline-offset-2" href="catalog.html?q=Frankenstein">Frankenstein</a>, or <a class="font-medium text-accent underline decoration-1 underline-offset-2" href="catalog.html?q=Sherlock%20Holmes">Sherlock Holmes</a>.</p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <a class="inline-flex h-11 items-center justify-center rounded-xl bg-accent px-5 text-sm font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover active:scale-[0.98]" href="catalog.html">Browse the catalogue</a>
+            <a class="inline-flex h-11 items-center justify-center rounded-xl border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition hover:border-ink-soft" href="index.html">Search for a title</a>
           </div>
-
-          <h2>Start reading</h2>
-          <p><a href="catalog.html">Browse the catalogue</a> or <a href="index.html">search for a title</a>. If you are not sure where to begin, try <a href="catalog.html?q=Pride%20and%20Prejudice">Pride and Prejudice</a>, <a href="catalog.html?q=Frankenstein">Frankenstein</a>, or <a href="catalog.html?q=Sherlock%20Holmes">Sherlock Holmes</a>.</p>
         </div>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+  <footer class="mt-20 border-t border-line bg-bg-soft pb-10 pt-12 text-sm text-muted">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.4fr] lg:gap-12">
         <div>
-          <a class="brand footer-brand" href="index.html">
-            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
-            <span>Guten<span class="brand-dot">Reader</span></span>
+          <a class="mb-3 inline-flex items-center gap-2 font-serif text-lg font-bold tracking-tight text-ink" href="index.html">
+            <svg class="size-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+            <span>Guten<span class="text-accent">Reader</span></span>
           </a>
-          <p>A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
+          <p class="max-w-sm">A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
         </div>
         <div>
-          <h2>Browse</h2>
-          <div class="footer-links">
-            <a href="catalog.html">All books</a>
-            <a href="catalog.html?sort=newest">Recently added</a>
-            <a href="catalog.html?lang=fr">Books in French</a>
-            <a href="catalog.html?lang=de">Books in German</a>
+          <h2 class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Browse</h2>
+          <div class="grid gap-2">
+            <a class="transition hover:text-accent" href="catalog.html">All books</a>
+            <a class="transition hover:text-accent" href="catalog.html?sort=newest">Recently added</a>
+            <a class="transition hover:text-accent" href="catalog.html?lang=fr">Books in French</a>
+            <a class="transition hover:text-accent" href="catalog.html?lang=de">Books in German</a>
           </div>
         </div>
         <div>
-          <h2>About</h2>
-          <p>Texts come from <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
+          <h2 class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">About</h2>
+          <p class="max-w-sm">Texts come from <a class="text-accent underline decoration-1 underline-offset-2" href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-xs">
         <span>© <span data-year>2026</span> GutenReader</span>
         <span>Free to read. Free to share.</span>
       </div>
     </div>
   </footer>
+
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-20px_rgba(16,32,26,0.4)] backdrop-blur-xl lg:hidden" aria-label="Primary">
+    <div class="mx-auto grid max-w-md grid-cols-3 px-2">
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="index.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg></span>
+        Home
+      </a>
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="catalog.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6Z"/></svg></span>
+        Catalogue
+      </a>
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="about.html" aria-current="page">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span>
+        About
+      </a>
+    </div>
+  </nav>
 
   <script type="module" src="assets/js/static.js"></script>
 </body>

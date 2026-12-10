@@ -42,12 +42,12 @@ function renderNewest(data) {
   grid.removeAttribute('aria-busy');
   grid.innerHTML = data.newest
     .map(
-      (b) => `<a class="book-card" href="${bookUrl(b[0])}">
-        ${coverHTML(b[0], b[1])}
-        <div class="book-card-body">
-          <h3 class="book-card-title">${escapeHtml(b[1])}</h3>
-          <p class="book-card-author">${escapeHtml(b[2])}</p>
-          <p class="book-card-meta">${escapeHtml(languageLabel(b[3]))}<span class="dot">·</span>${b[5] ? b[5].toString().slice(0, 4) : 'Gutenberg'}</p>
+      (b) => `<a class="group block w-[7.75rem] shrink-0 snap-start sm:w-[8.5rem] md:w-auto" href="${bookUrl(b[0])}">
+        ${coverHTML(b[0], b[1], { className: 'group-hover:-translate-y-1 group-hover:shadow-lift' })}
+        <div class="pt-3">
+          <h3 class="line-clamp-2 text-sm font-semibold leading-snug transition group-hover:text-accent">${escapeHtml(b[1])}</h3>
+          <p class="mt-0.5 truncate text-[13px] text-muted">${escapeHtml(b[2])}</p>
+          <p class="mt-0.5 flex items-center gap-1.5 text-xs text-muted">${escapeHtml(languageLabel(b[3]))}<span class="opacity-50">·</span>${b[5] ? b[5].toString().slice(0, 4) : 'Gutenberg'}</p>
         </div>
       </a>`
     )
@@ -61,7 +61,7 @@ function renderLanguages(data) {
     .slice(0, 10)
     .map(
       (l) =>
-        `<a class="chip" href="catalog.html?lang=${encodeURIComponent(l.code)}">${escapeHtml(languageLabel(l.code))} <span class="chip-count">${formatNumber(l.count)}</span></a>`
+        `<a class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-soft transition hover:border-accent/40 hover:text-accent" href="catalog.html?lang=${encodeURIComponent(l.code)}">${escapeHtml(languageLabel(l.code))} <span class="text-[11px] tabular-nums text-muted">${formatNumber(l.count)}</span></a>`
     )
     .join('');
 }
@@ -73,9 +73,11 @@ function renderSubjects(data) {
     .slice(0, 12)
     .map(
       (s) =>
-        `<a class="subject-tile" href="catalog.html?subject=${encodeURIComponent(s.name)}">
-          <span>${escapeHtml(s.name)}</span>
-          <span class="count">${formatNumber(s.count)}</span>
+        `<a class="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 text-sm transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card" href="catalog.html?subject=${encodeURIComponent(s.name)}">
+          <span class="truncate">${escapeHtml(s.name)}</span>
+          <span class="flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted">${formatNumber(s.count)}
+            <svg class="size-3.5 -translate-x-1 text-accent opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
         </a>`
     )
     .join('');
@@ -96,14 +98,14 @@ function renderContinue() {
   if (!last || !last.id) return;
   const pct = Math.min(100, Math.max(0, Math.round(last.pct || 0)));
   const action = pct >= 98 ? 'Read again' : 'Continue';
-  slot.innerHTML = `<a class="continue-card" href="read.html?id=${encodeURIComponent(last.id)}">
+  slot.innerHTML = `<a class="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-float" href="read.html?id=${encodeURIComponent(last.id)}">
     ${coverHTML(last.id, last.title || 'Continue reading', { className: 'continue-cover' })}
-    <div class="continue-body">
-      <h3>${escapeHtml(last.title || `Book ${last.id}`)}</h3>
-      <p>${escapeHtml(last.author || 'Continue reading')}${pct >= 98 ? ' · finished' : ` · ${pct}% read`}</p>
-      <div class="progress-mini"><span style="width:${pct}%"></span></div>
+    <div class="min-w-0 flex-1">
+      <h3 class="truncate font-serif text-lg">${escapeHtml(last.title || `Book ${last.id}`)}</h3>
+      <p class="text-[13px] text-muted">${escapeHtml(last.author || 'Continue reading')}${pct >= 98 ? ' · finished' : ` · ${pct}% read`}</p>
+      <div class="mt-2 h-1 overflow-hidden rounded-full bg-surface-2"><span class="block h-full rounded-full bg-accent" style="width:${pct}%"></span></div>
     </div>
-    <span class="btn btn-outline btn-sm">${action}</span>
+    <span class="inline-flex h-9 shrink-0 items-center rounded-lg border border-line-strong bg-surface px-3.5 text-[13px] font-medium text-ink">${action}</span>
   </a>`;
   section.hidden = false;
 }
@@ -156,7 +158,7 @@ if (form && input) {
     const results = suggest(catalog, query, 7);
     if (!results.length) {
       box.hidden = false;
-      box.innerHTML = `<div class="suggestion-empty">No books match “${escapeHtml(query)}”. Try a shorter search.</div>`;
+      box.innerHTML = `<div class="suggestion-empty px-3 py-4 text-sm text-muted">No books match “${escapeHtml(query)}”. Try a shorter search.</div>`;
       return;
     }
     items = results;
@@ -165,24 +167,24 @@ if (form && input) {
     box.innerHTML =
       results
         .map(
-          (b, i) => `<a class="suggestion" role="option" aria-selected="false" data-index="${i}" href="${bookUrl(b.id)}">
+          (b, i) => `<a class="grid grid-cols-[2.25rem_1fr_auto] items-center gap-3 rounded-xl px-3 py-2 text-sm transition hover:bg-surface-2 aria-selected:bg-surface-2" role="option" aria-selected="false" data-index="${i}" href="${bookUrl(b.id)}">
             ${coverHTML(b.id, b.title, { className: 'suggestion-cover' })}
-            <span class="suggestion-text">
-              <span class="suggestion-title">${escapeHtml(b.title)}</span>
-              <span class="suggestion-author">${escapeHtml(b.author)}</span>
+            <span class="min-w-0">
+              <span class="block truncate font-medium text-ink">${escapeHtml(b.title)}</span>
+              <span class="block truncate text-[13px] text-muted">${escapeHtml(b.author)}</span>
             </span>
-            <span class="suggestion-kind">${escapeHtml(languageLabel(b.lang))}</span>
+            <span class="text-xs text-muted">${escapeHtml(languageLabel(b.lang))}</span>
           </a>`
         )
         .join('') +
-      `<a class="suggestion-all" href="catalog.html?q=${encodeURIComponent(query)}">See all results for “${escapeHtml(query)}” <span>→</span></a>`;
+      `<a class="mt-1 flex items-center justify-between gap-3 border-t border-line px-3 py-3 text-[13px] font-semibold text-accent" href="catalog.html?q=${encodeURIComponent(query)}">See all results for “${escapeHtml(query)}” <span>→</span></a>`;
   };
 
   const setBox = (message) => {
     items = [];
     active = -1;
     box.hidden = false;
-    box.innerHTML = `<div class="suggestion-empty">${escapeHtml(message)}</div>`;
+    box.innerHTML = `<div class="px-3 py-4 text-sm text-muted">${escapeHtml(message)}</div>`;
   };
 
   const close = () => {
@@ -208,7 +210,7 @@ if (form && input) {
 
   input.addEventListener('keydown', (event) => {
     if (box.hidden) return;
-    const options = [...box.querySelectorAll('.suggestion')];
+    const options = [...box.querySelectorAll('.suggestion, [role="option"]')];
     if (!options.length) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();

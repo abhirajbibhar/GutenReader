@@ -6,11 +6,14 @@
   "description": "A calm, dependency-free reader for the Project Gutenberg catalogue.",
   "scripts": {
     "catalog": "node scripts/build-catalog.mjs",
+    "css": "tailwindcss -i ./src/tailwind.css -o ./public/assets/css/tailwind.css --minify",
     "dev": "node scripts/dev-server.mjs",
     "dev:cf": "wrangler pages dev public --port 8788",
     "deploy": "wrangler pages deploy public --project-name gutenreader --branch main --commit-dirty=true"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5",
     "wrangler": "^4.171.0"
   },
   "engines": {

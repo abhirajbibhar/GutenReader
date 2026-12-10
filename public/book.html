@@ -2,57 +2,68 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f5f2">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f4">
   <title>Book — GutenReader</title>
   <meta name="description" content="Read this free public-domain book online, or download it from Project Gutenberg.">
   <meta property="og:type" content="book">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="GutenReader">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GutenReader">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/css/tailwind.css">
   <script src="assets/js/theme.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="min-h-dvh bg-bg pb-20 lg:pb-0">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="GutenReader home">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
-        <span>Guten<span class="brand-dot">Reader</span></span>
+  <header data-header class="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-xl transition-colors data-scrolled:border-line">
+    <div class="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
+      <a class="inline-flex shrink-0 items-center gap-2 font-serif text-lg font-bold tracking-tight" href="index.html" aria-label="GutenReader home">
+        <svg class="size-6 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+        <span>Guten<span class="text-accent">Reader</span></span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="catalog.html">Catalogue</a>
-        <a href="about.html">About</a>
+      <nav class="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <a class="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="catalog.html">Catalogue</a>
+        <a class="rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="about.html">About</a>
       </nav>
-      <div class="header-actions">
-        <a class="icon-btn" href="catalog.html" aria-label="Search the catalogue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <div class="ml-auto flex items-center gap-1 lg:ml-0 lg:gap-2">
+        <button class="hidden items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3 py-2 text-xs font-semibold text-ink shadow-sm transition hover:border-ink-soft" type="button" data-install>
+          <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>
+          Install
+        </button>
+        <a class="inline-grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-surface-2 hover:text-ink" href="catalog.html" aria-label="Search the catalogue">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
         </a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <button class="inline-grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-surface-2 hover:text-ink" type="button" data-theme-toggle aria-label="Switch colour theme">
+          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="container book-page">
-      <nav class="breadcrumb" aria-label="Breadcrumb" data-breadcrumb>
+    <div class="mx-auto w-full max-w-6xl px-4 pt-5 sm:px-6 sm:pt-7">
+      <nav class="mb-5 flex flex-wrap items-center gap-2 text-[13px] text-muted [&_a:hover]:text-accent [&_.sep]:opacity-50" aria-label="Breadcrumb" data-breadcrumb>
         <a href="index.html">Home</a><span class="sep">/</span><a href="catalog.html">Catalogue</a><span class="sep">/</span><span>Book</span>
       </nav>
 
       <div data-book-view>
-        <div class="book-hero">
-          <div class="book-cover-col">
-            <div class="cover skeleton" style="aspect-ratio:2/3"></div>
+        <div class="grid gap-6 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] sm:gap-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12">
+          <div class="mx-auto w-36 sm:mx-0 sm:w-full">
+            <div class="cover skeleton"></div>
           </div>
-          <div class="book-info is-loading">
-            <div class="skeleton" style="height:14px;width:220px"></div>
-            <div class="skeleton" style="height:44px;width:76%"></div>
-            <div class="skeleton" style="height:18px;width:34%"></div>
-            <div class="skeleton" style="height:14px;width:60%"></div>
-            <div class="skeleton" style="height:44px;width:300px;margin-top:16px"></div>
+          <div class="grid content-start gap-4">
+            <div class="skeleton h-3.5 w-56"></div>
+            <div class="skeleton h-11 w-3/4"></div>
+            <div class="skeleton h-4 w-1/3"></div>
+            <div class="skeleton h-3.5 w-3/5"></div>
+            <div class="skeleton mt-2 h-11 w-72 max-w-full"></div>
           </div>
         </div>
       </div>
@@ -61,36 +72,53 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+  <footer class="mt-20 border-t border-line bg-bg-soft pb-10 pt-12 text-sm text-muted">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.4fr] lg:gap-12">
         <div>
-          <a class="brand footer-brand" href="index.html">
-            <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
-            <span>Guten<span class="brand-dot">Reader</span></span>
+          <a class="mb-3 inline-flex items-center gap-2 font-serif text-lg font-bold tracking-tight text-ink" href="index.html">
+            <svg class="size-6 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.4 5 8.2 4.3 4 4.3v13.4c4.2 0 6.4.7 8 2.2 1.6-1.5 3.8-2.2 8-2.2V4.3c-4.2 0-6.4.7-8 2.2Z"/><path d="M12 6.5v13.4"/></svg>
+            <span>Guten<span class="text-accent">Reader</span></span>
           </a>
-          <p>A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
+          <p class="max-w-sm">A calm, fast reader for the Project Gutenberg library. No account, no tracking — just books.</p>
         </div>
         <div>
-          <h2>Browse</h2>
-          <div class="footer-links">
-            <a href="catalog.html">All books</a>
-            <a href="catalog.html?sort=newest">Recently added</a>
-            <a href="catalog.html?lang=fr">Books in French</a>
-            <a href="catalog.html?lang=de">Books in German</a>
+          <h2 class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Browse</h2>
+          <div class="grid gap-2">
+            <a class="transition hover:text-accent" href="catalog.html">All books</a>
+            <a class="transition hover:text-accent" href="catalog.html?sort=newest">Recently added</a>
+            <a class="transition hover:text-accent" href="catalog.html?lang=fr">Books in French</a>
+            <a class="transition hover:text-accent" href="catalog.html?lang=de">Books in German</a>
           </div>
         </div>
         <div>
-          <h2>About</h2>
-          <p>Texts come from <a href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
+          <h2 class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">About</h2>
+          <p class="max-w-sm">Texts come from <a class="text-accent underline decoration-1 underline-offset-2" href="https://www.gutenberg.org" rel="noopener">Project Gutenberg</a>, a volunteer library of public-domain works. GutenReader is an independent reader and is not affiliated with Project Gutenberg.</p>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-xs">
         <span>© <span data-year>2026</span> GutenReader</span>
         <span>Free to read. Free to share.</span>
       </div>
     </div>
   </footer>
+
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/85 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-20px_rgba(16,32,26,0.4)] backdrop-blur-xl lg:hidden" aria-label="Primary">
+    <div class="mx-auto grid max-w-md grid-cols-3 px-2">
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="index.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1Z"/></svg></span>
+        Home
+      </a>
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="catalog.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V19a2 2 0 0 0-2-2H4Z"/><path d="M20 5.5h-6a2 2 0 0 0-2 2V19a2 2 0 0 1 2-2h6Z"/></svg></span>
+        Catalogue
+      </a>
+      <a class="group flex flex-col items-center gap-0.5 pb-2 pt-1.5 text-[11px] font-medium text-muted transition aria-[current=page]:text-accent" href="about.html">
+        <span class="grid h-8 w-14 place-items-center rounded-full transition group-aria-[current=page]:bg-accent-soft"><svg class="size-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span>
+        About
+      </a>
+    </div>
+  </nav>
 
   <script type="module" src="assets/js/book.js"></script>
 </body>

@@ -104,7 +104,7 @@ async function writeClipboard({ text, html }) {
   const area = document.createElement('textarea');
   area.value = text;
   area.setAttribute('readonly', '');
-  area.className = 'visually-hidden';
+  area.className = 'sr-only';
   document.body.append(area);
   area.select();
   let ok = false;
@@ -166,6 +166,7 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
     copyAll: $('[data-dict-copy-all]'),
     wiktionary: $('[data-dict-wiktionary]'),
     close: $('[data-dict-close]'),
+    backdrop: $('[data-dict-backdrop]'),
   };
 
   let doc = null;
@@ -411,7 +412,8 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
 
   function openDictionary(term) {
     dict.panel.hidden = false;
-    document.body.classList.add('dict-open');
+    dict.backdrop?.setAttribute('data-open', 'true');
+    document.body.setAttribute('data-dict-open', '');
     onDictionaryOpen?.();
     lookup(term);
   }
@@ -419,10 +421,12 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
   function closeDictionary() {
     lookupSeq += 1;
     dict.panel.hidden = true;
-    document.body.classList.remove('dict-open');
+    dict.backdrop?.removeAttribute('data-open');
+    document.body.removeAttribute('data-dict-open');
   }
 
   dict.close.addEventListener('click', closeDictionary);
+  dict.backdrop?.addEventListener('click', closeDictionary);
 
   function setHeader(term, phonetic = '') {
     dict.word.textContent = term;
@@ -478,10 +482,10 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
     setHeader(term);
     const lang = dictLang();
     if (!lang) {
-      renderMessage(`<p class="dict-empty">Dictionary lookups aren't available for ${escapeHtml(languageLabel(getMeta().lang))} books yet.</p>`);
+      renderMessage(`<p class="text-muted">Dictionary lookups aren't available for ${escapeHtml(languageLabel(getMeta().lang))} books yet.</p>`);
       return;
     }
-    renderMessage('<div class="dict-loading"><span class="spinner" aria-hidden="true"></span> Looking up…</div>');
+    renderMessage('<div class="flex items-center gap-3 text-muted"><span class="size-[18px] animate-spin rounded-full border-2 border-current/25 border-t-current" aria-hidden="true"></span> Looking up…</div>');
 
     const tries = lang === 'en' && !/\s/.test(term) ? candidates(term) : [term];
     let found = null;
@@ -507,18 +511,18 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
   }
 
   function renderError(term) {
-    renderMessage(`<p class="dict-empty">The dictionary couldn't be reached. Check your connection and try again.</p>
-      <button type="button" class="btn btn-outline btn-sm" data-retry="${escapeHtml(term)}">Try again</button>`);
+    renderMessage(`<p class="text-muted">The dictionary couldn't be reached. Check your connection and try again.</p>
+      <button type="button" class="mt-3 inline-flex h-8 items-center rounded-lg border border-line-strong bg-surface px-3 text-[13px] font-medium text-ink transition hover:border-ink-soft" data-retry="${escapeHtml(term)}">Try again</button>`);
   }
 
   function renderNotFound(term) {
     const words = term.split(' ');
     const chips =
       words.length > 1
-        ? `<p class="dict-empty">Look up a single word instead:</p>
-           <div class="dict-chips">${words.map((w) => `<button type="button" class="chip" data-lookup="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}</div>`
+        ? `<p class="mt-3 text-muted">Look up a single word instead:</p>
+           <div class="mt-2 flex flex-wrap items-center gap-2">${words.map((w) => `<button type="button" class="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-ink-soft transition hover:border-line-strong hover:text-ink" data-lookup="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join('')}</div>`
         : '';
-    renderMessage(`<p class="dict-empty">No definition found for “${escapeHtml(term)}”. Old, rare and proper words are often missing.</p>${chips}`);
+    renderMessage(`<p class="text-muted">No definition found for “${escapeHtml(term)}”. Old, rare and proper words are often missing.</p>${chips}`);
   }
 
   function renderEntry(entry, original, used) {
@@ -527,32 +531,32 @@ export function initReaderTools({ id, frame, getMeta, getFormat, getSettings, on
     dict.copyAll.hidden = false;
     const note =
       norm(used) !== norm(original) && norm(entry.word) !== norm(original)
-        ? `<p class="dict-note">Showing “${escapeHtml(entry.word)}” for “${escapeHtml(original)}”.</p>`
+        ? `<p class="mb-4 text-muted">Showing “${escapeHtml(entry.word)}” for “${escapeHtml(original)}”.</p>`
         : '';
     const meanings = entry.meanings
       .map(
-        (m, mi) => `<section class="dict-meaning">
-          <h3 class="dict-pos">${escapeHtml(m.partOfSpeech || 'definition')}</h3>
-          <ol class="dict-defs">${m.definitions
+        (m, mi) => `<section>
+          <h3 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">${escapeHtml(m.partOfSpeech || 'definition')}</h3>
+          <ol class="grid list-decimal gap-3 pl-5 marker:text-muted">${m.definitions
             .map(
-              (d, di) => `<li class="dict-def">
+              (d, di) => `<li>
                 <p>${escapeHtml(d.definition)}</p>
-                ${d.example ? `<p class="dict-example">“${escapeHtml(d.example)}”</p>` : ''}
-                <button type="button" class="dict-copy" data-copy-def="${mi}:${di}" aria-label="Copy this definition">Copy</button>
+                ${d.example ? `<p class="mt-1 italic text-muted">“${escapeHtml(d.example)}”</p>` : ''}
+                <button type="button" class="mt-1 text-xs text-muted underline decoration-1 underline-offset-2 transition hover:text-accent" data-copy-def="${mi}:${di}" aria-label="Copy this definition">Copy</button>
               </li>`
             )
             .join('')}</ol>
           ${
             m.synonyms && m.synonyms.length
-              ? `<div class="dict-chips"><span class="dict-label">Synonyms</span>${m.synonyms
-                  .map((s) => `<button type="button" class="chip" data-lookup="${escapeHtml(s)}">${escapeHtml(s)}</button>`)
+              ? `<div class="mt-3 flex flex-wrap items-center gap-2"><span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Synonyms</span>${m.synonyms
+                  .map((s) => `<button type="button" class="inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-1 text-xs text-ink-soft transition hover:border-line-strong hover:text-ink" data-lookup="${escapeHtml(s)}">${escapeHtml(s)}</button>`)
                   .join('')}</div>`
               : ''
           }
         </section>`
       )
       .join('');
-    dict.body.innerHTML = `${note}${meanings}<p class="dict-credit">Definitions from <a href="${escapeHtml(entry.sourceUrls[0] || 'https://en.wiktionary.org')}" target="_blank" rel="noopener noreferrer">Wiktionary</a> via dictionaryapi.dev, <a href="${escapeHtml(entry.license.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.license.name)}</a>.</p>`;
+    dict.body.innerHTML = `${note}<div class="grid gap-6">${meanings}</div><p class="mt-5 text-xs leading-relaxed text-muted [&_a]:underline [&_a]:underline-offset-2">Definitions from <a href="${escapeHtml(entry.sourceUrls[0] || 'https://en.wiktionary.org')}" target="_blank" rel="noopener noreferrer">Wiktionary</a> via dictionaryapi.dev, <a href="${escapeHtml(entry.license.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.license.name)}</a>.</p>`;
     dict.body.scrollTop = 0;
   }
 

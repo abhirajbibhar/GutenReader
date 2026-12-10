@@ -73,10 +73,10 @@ loadManifest()
     if (meta) {
       const updated = new Date(data.generated);
       const dateLabel = updated.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      meta.innerHTML = `<span class="chip">${formatNumber(data.total)} titles</span>
-        <span class="chip">${formatNumber(data.texts)} readable texts</span>
-        <span class="chip">${formatNumber(data.authors)} authors</span>
-        <span class="chip">Catalogue updated ${escapeHtml(dateLabel)}</span>`;
+      meta.innerHTML = `<span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-soft">${formatNumber(data.total)} titles</span>
+        <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-soft">${formatNumber(data.texts)} readable texts</span>
+        <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-soft">${formatNumber(data.authors)} authors</span>
+        <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted">Catalogue updated ${escapeHtml(dateLabel)}</span>`;
     }
     if (loadText) loadText.textContent = `Loading ${formatNumber(data.total)} books…`;
     if (yearFrom) yearFrom.placeholder = String(data.years.min);
@@ -99,10 +99,10 @@ loadCatalog(({ loaded, total, cached }) => {
     resultsView.setAttribute('aria-busy', 'false');
   })
   .catch((err) => {
-    resultsView.innerHTML = `<div class="no-results">
-      <h2>The catalogue could not be loaded</h2>
-      <p>GutenReader needs a connection the first time it opens. ${escapeHtml(err.message || '')}</p>
-      <button class="btn btn-primary" type="button" data-retry>Try again</button>
+    resultsView.innerHTML = `<div class="mx-auto max-w-lg rounded-3xl border border-dashed border-line-strong px-6 py-14 text-center">
+      <h2 class="text-xl">The catalogue could not be loaded</h2>
+      <p class="mx-auto mt-2 max-w-sm text-sm text-muted">GutenReader needs a connection the first time it opens. ${escapeHtml(err.message || '')}</p>
+      <button class="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover" type="button" data-retry>Try again</button>
     </div>`;
     resultsCount.textContent = 'Catalogue unavailable';
     $('[data-retry]')?.addEventListener('click', () => location.reload());
@@ -128,8 +128,8 @@ function buildFilterOptions() {
   const typesHost = $('[data-types]');
   typesHost.innerHTML = catalog.types
     .map(
-      (name, i) => `<label class="check"><input type="checkbox" value="${escapeHtml(name)}" data-type>
-        ${escapeHtml(typeLabel(name))} <span class="count" data-count-type="${i}">${formatNumber(typeCounts.get(i) || 0)}</span></label>`
+      (name, i) => `<label class="-mx-2 flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-soft transition hover:bg-surface-2 hover:text-ink"><input class="size-4 shrink-0 rounded accent-accent" type="checkbox" value="${escapeHtml(name)}" data-type>
+        ${escapeHtml(typeLabel(name))} <span class="ml-auto text-xs tabular-nums text-muted" data-count-type="${i}">${formatNumber(typeCounts.get(i) || 0)}</span></label>`
     )
     .join('');
 
@@ -140,8 +140,8 @@ function buildFilterOptions() {
     .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
   langsHost.innerHTML = langList
     .map(
-      (l) => `<label class="check"><input type="checkbox" value="${escapeHtml(l.code)}" data-lang>
-        ${escapeHtml(languageLabel(l.code))} <span class="count" data-count-lang="${l.i}">${formatNumber(l.count)}</span></label>`
+      (l) => `<label class="-mx-2 flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-soft transition hover:bg-surface-2 hover:text-ink"><input class="size-4 shrink-0 rounded accent-accent" type="checkbox" value="${escapeHtml(l.code)}" data-lang>
+        ${escapeHtml(languageLabel(l.code))} <span class="ml-auto text-xs tabular-nums text-muted" data-count-lang="${l.i}">${formatNumber(l.count)}</span></label>`
     )
     .join('');
 
@@ -157,8 +157,8 @@ function buildFilterOptions() {
     .sort((a, b) => a[0].localeCompare(b[0]))
     .map(
       ([letter, count]) =>
-        `<label class="check"><input type="checkbox" value="${escapeHtml(letter)}" data-lcc>
-          ${escapeHtml(catalog.lcc[letter] || letter)} <span class="count" data-count-lcc="${escapeHtml(letter)}">${formatNumber(count)}</span></label>`
+        `<label class="-mx-2 flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-soft transition hover:bg-surface-2 hover:text-ink"><input class="size-4 shrink-0 rounded accent-accent" type="checkbox" value="${escapeHtml(letter)}" data-lcc>
+          ${escapeHtml(catalog.lcc[letter] || letter)} <span class="ml-auto text-xs tabular-nums text-muted" data-count-lcc="${escapeHtml(letter)}">${formatNumber(count)}</span></label>`
     )
     .join('');
 
@@ -190,13 +190,13 @@ function renderSubjects() {
   else list = subjectOptions.slice(0, 40);
 
   if (!list.length) {
-    host.innerHTML = `<p class="filter-hint">No subject matches “${escapeHtml(subjectQuery.trim())}”.</p>`;
+    host.innerHTML = `<p class="py-1 text-xs text-muted">No subject matches “${escapeHtml(subjectQuery.trim())}”.</p>`;
     return;
   }
   host.innerHTML = list
     .map(
-      (s) => `<label class="check"><input type="checkbox" value="${escapeHtml(s.name)}" data-subject>
-        ${escapeHtml(s.name)} <span class="count" data-count-subject="${s.i}">${formatNumber(s.count)}</span></label>`
+      (s) => `<label class="-mx-2 flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-soft transition hover:bg-surface-2 hover:text-ink"><input class="size-4 shrink-0 rounded accent-accent" type="checkbox" value="${escapeHtml(s.name)}" data-subject>
+        ${escapeHtml(s.name)} <span class="ml-auto shrink-0 text-xs tabular-nums text-muted" data-count-subject="${s.i}">${formatNumber(s.count)}</span></label>`
     )
     .join('');
   syncChecksFor('subject');
@@ -400,23 +400,23 @@ for (const btn of $$('[data-close-filters]')) {
 }
 backdrop.addEventListener('click', closeFilters);
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && panel.classList.contains('is-open')) closeFilters();
+  if (event.key === 'Escape' && panel.hasAttribute('data-open')) closeFilters();
 });
-matchMedia('(min-width: 861px)').addEventListener('change', (event) => {
+matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
   if (event.matches) closeFilters();
 });
 
 function openFilters() {
-  panel.classList.add('is-open');
-  backdrop.classList.add('is-open');
-  document.body.classList.add('no-scroll');
+  panel.setAttribute('data-open', 'true');
+  backdrop.setAttribute('data-open', 'true');
+  document.body.classList.add('overflow-hidden');
   panel.querySelector('[data-close-filters]')?.focus();
 }
 
 function closeFilters() {
-  panel.classList.remove('is-open');
-  backdrop.classList.remove('is-open');
-  document.body.classList.remove('no-scroll');
+  panel.removeAttribute('data-open');
+  backdrop.removeAttribute('data-open');
+  document.body.classList.remove('overflow-hidden');
 }
 
 /* ---------------- Rendering ---------------- */
@@ -454,15 +454,15 @@ function updateResultsCount(total) {
   }
   const start = (filters.page - 1) * filters.size + 1;
   const end = Math.min(filters.page * filters.size, total);
-  resultsCount.innerHTML = `Showing <strong>${formatNumber(start)}–${formatNumber(end)}</strong> of <strong>${formatNumber(total)}</strong> ${total === 1 ? 'book' : 'books'}${filters.q ? ` for “${escapeHtml(filters.q)}”` : ''}`;
+  resultsCount.innerHTML = `Showing <strong class="font-semibold text-ink">${formatNumber(start)}–${formatNumber(end)}</strong> of <strong class="font-semibold text-ink">${formatNumber(total)}</strong> ${total === 1 ? 'book' : 'books'}${filters.q ? ` for “${escapeHtml(filters.q)}”` : ''}`;
 }
 
 function renderResults(total) {
   if (!total) {
-    resultsView.innerHTML = `<div class="no-results">
-      <h2>No books found</h2>
-      <p>Try a shorter search or remove a filter. The catalogue has ${formatNumber(catalog.books.length)} titles, so the book is in here somewhere.</p>
-      <button class="btn btn-primary" type="button" data-reset-all>Clear search &amp; filters</button>
+    resultsView.innerHTML = `<div class="mx-auto max-w-lg rounded-3xl border border-dashed border-line-strong px-6 py-14 text-center">
+      <h2 class="text-xl">No books found</h2>
+      <p class="mx-auto mt-2 max-w-sm text-sm text-muted">Try a shorter search or remove a filter. The catalogue has ${formatNumber(catalog.books.length)} titles, so the book is in here somewhere.</p>
+      <button class="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink shadow-sm transition hover:bg-accent-hover" type="button" data-reset-all>Clear search &amp; filters</button>
     </div>`;
     $('[data-reset-all]')?.addEventListener('click', clearEverything);
     return;
@@ -477,25 +477,27 @@ function gridHTML(slice) {
   const cards = slice.map((i) => {
     const book = bookFromCatalog(catalog, catalog.books[i]);
     const year = book.date ? String(Math.floor(book.date / 10000)) : '';
-    return `<a class="book-card" href="${bookUrl(book.id)}">
-      ${coverHTML(book.id, book.title)}
-      <div class="book-card-body">
-        <h3 class="book-card-title">${escapeHtml(book.title)}</h3>
-        <p class="book-card-author">${escapeHtml(book.author)}</p>
-        <p class="book-card-meta">${escapeHtml(languageLabel(book.lang))}${year ? `<span class="dot">·</span>${year}` : ''}</p>
+    return `<a class="group block min-w-0" href="${bookUrl(book.id)}">
+      ${coverHTML(book.id, book.title, { className: 'group-hover:-translate-y-1 group-hover:shadow-lift' })}
+      <div class="pt-3">
+        <h3 class="line-clamp-2 text-sm font-semibold leading-snug transition group-hover:text-accent">${escapeHtml(book.title)}</h3>
+        <p class="mt-0.5 truncate text-[13px] text-muted">${escapeHtml(book.author)}</p>
+        <p class="mt-0.5 flex items-center gap-1.5 text-xs text-muted">${escapeHtml(languageLabel(book.lang))}${year ? `<span class="opacity-50">·</span>${year}` : ''}</p>
       </div>
     </a>`;
   });
-  return `<div class="book-grid">${cards.join('')}</div>`;
+  return `<div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">${cards.join('')}</div>`;
 }
 
 function tableHTML(slice) {
   const sortedColumn = filters.sort;
   const arrow = filters.order === 'desc' ? '▼' : '▲';
-  const th = (key, label, extraClass = '') => {
+  const headCell =
+    'sticky top-0 z-[2] whitespace-nowrap border-b border-line bg-surface-2 p-0 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted';
+  const th = (key, label) => {
     const active = sortedColumn === key;
     const aria = active ? (filters.order === 'desc' ? 'descending' : 'ascending') : 'none';
-    return `<th scope="col" class="${extraClass}" aria-sort="${aria}"><button type="button" data-table-sort="${key}">${label}<span class="arrow">${active ? arrow : '▲'}</span></button></th>`;
+    return `<th scope="col" class="${headCell}" aria-sort="${aria}"><button class="flex w-full items-center gap-1 px-4 py-3 text-left text-inherit transition hover:text-ink" type="button" data-table-sort="${key}">${label}<span class="text-[10px] ${active ? 'text-accent' : 'opacity-0'}">${active ? arrow : '▲'}</span></button></th>`;
   };
   const rows = slice.map((i) => {
     const b = catalog.books[i];
@@ -503,24 +505,24 @@ function tableHTML(slice) {
     const year = book.date ? String(Math.floor(book.date / 10000)) : '';
     const subject =
       book.subjects.length > 1
-        ? `${escapeHtml(book.subjects[0])} <span class="muted">+${book.subjects.length - 1}</span>`
+        ? `${escapeHtml(book.subjects[0])} <span class="opacity-60">+${book.subjects.length - 1}</span>`
         : escapeHtml(book.subjects[0] || '—');
-    return `<tr data-href="${bookUrl(book.id)}">
-      <td class="cell-title"><a href="${bookUrl(book.id)}">${escapeHtml(book.title)}</a></td>
-      <td class="cell-author">${escapeHtml(book.author)}</td>
-      <td>${escapeHtml(languageLabel(book.lang))}</td>
-      <td class="cell-subject">${subject}</td>
-      <td class="nowrap">${year || '—'}</td>
-      <td class="cell-id">${book.id}</td>
+    return `<tr class="cursor-pointer transition hover:bg-surface-2" data-href="${bookUrl(book.id)}">
+      <td class="min-w-64 max-w-[22rem] border-b border-line px-4 py-3 font-medium text-ink"><a class="block truncate transition hover:text-accent" href="${bookUrl(book.id)}">${escapeHtml(book.title)}</a></td>
+      <td class="max-w-56 truncate border-b border-line px-4 py-3 text-ink-soft">${escapeHtml(book.author)}</td>
+      <td class="border-b border-line px-4 py-3 text-ink-soft">${escapeHtml(languageLabel(book.lang))}</td>
+      <td class="hidden max-w-56 truncate border-b border-line px-4 py-3 text-ink-soft 2xl:table-cell">${subject}</td>
+      <td class="whitespace-nowrap border-b border-line px-4 py-3 text-ink-soft">${year || '—'}</td>
+      <td class="hidden whitespace-nowrap border-b border-line px-4 py-3 font-mono text-xs text-muted 2xl:table-cell">${book.id}</td>
     </tr>`;
   });
-  return `<div class="table-wrap">
-      <table class="book-table">
-        <thead><tr>${th('title', 'Title')}${th('author', 'Author')}<th scope="col"><span class="th-static">Language</span></th><th scope="col"><span class="th-static">Subject</span></th>${th('newest', 'Added')}${th('id', 'ID')}</tr></thead>
+  return `<div class="overflow-x-auto rounded-2xl border border-line bg-surface">
+      <table class="w-full min-w-[640px] border-collapse text-sm">
+        <thead><tr>${th('title', 'Title')}${th('author', 'Author')}<th scope="col" class="${headCell}"><span class="block px-4 py-3">Language</span></th><th scope="col" class="${headCell} hidden 2xl:table-cell"><span class="block px-4 py-3">Subject</span></th>${th('newest', 'Added')}<th scope="col" class="${headCell} hidden 2xl:table-cell"><button class="flex w-full items-center gap-1 px-4 py-3 text-left text-inherit transition hover:text-ink" type="button" data-table-sort="id">ID<span class="text-[10px] ${sortedColumn === 'id' ? 'text-accent' : 'opacity-0'}">${sortedColumn === 'id' ? arrow : '▲'}</span></button></th></tr></thead>
         <tbody>${rows.join('')}</tbody>
       </table>
     </div>
-    <p class="table-hint table-note">Scroll sideways to see every column. Tap a row to open the book.</p>`;
+    <p class="mt-3 text-xs text-muted xl:hidden">Scroll sideways to see every column. Tap a row to open the book.</p>`;
 }
 
 function pageNumbers(current, pages) {
@@ -544,24 +546,26 @@ function renderPager(total, pages) {
     return;
   }
   pager.hidden = false;
+  const base =
+    'inline-grid h-9 min-w-9 place-items-center rounded-lg px-2 text-sm tabular-nums text-ink-soft transition hover:bg-surface-2 hover:text-ink aria-[current=page]:bg-accent aria-[current=page]:font-semibold aria-[current=page]:text-accent-ink';
   const windowed = pageNumbers(filters.page, pages)
     .map((p) =>
       p === 'gap'
-        ? '<span class="gap">…</span>'
-        : `<button type="button" data-page="${p}"${p === filters.page ? ' aria-current="page"' : ''}>${p}</button>`
+        ? '<span class="inline-grid h-9 min-w-6 place-items-center text-sm text-muted">…</span>'
+        : `<button class="${base}" type="button" data-page="${p}"${p === filters.page ? ' aria-current="page"' : ''}>${p}</button>`
     )
     .join('');
-  pager.innerHTML = `<button type="button" class="pager-arrow" data-page="${filters.page - 1}"${filters.page === 1 ? ' disabled' : ''} aria-label="Previous page">←<span class="visually-hidden">Previous</span></button>
+  pager.innerHTML = `<button type="button" class="${base} disabled:opacity-35" data-page="${filters.page - 1}"${filters.page === 1 ? ' disabled' : ''} aria-label="Previous page">←<span class="sr-only">Previous</span></button>
     ${windowed}
-    <button type="button" class="pager-arrow" data-page="${filters.page + 1}"${filters.page === pages ? ' disabled' : ''} aria-label="Next page"><span class="visually-hidden">Next</span>→</button>
-    <span class="pager-info">Page ${formatNumber(filters.page)} of ${formatNumber(pages)}</span>`;
+    <button type="button" class="${base} disabled:opacity-35" data-page="${filters.page + 1}"${filters.page === pages ? ' disabled' : ''} aria-label="Next page"><span class="sr-only">Next</span>→</button>
+    <span class="w-full pt-2 text-center text-xs text-muted">Page ${formatNumber(filters.page)} of ${formatNumber(pages)}</span>`;
 }
 
 function updateActiveFilters() {
   const chips = [];
   const chip = (label, kind, value = '') =>
-    `<button type="button" class="chip is-active" data-chip="${kind}" data-value="${escapeHtml(value)}">${label}
-      <span class="chip-remove" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 10 10M13 3 3 13"/></svg></span></button>`;
+    `<button type="button" class="inline-flex items-center gap-1.5 rounded-full border border-accent bg-accent-soft px-3 py-1 text-xs font-semibold text-accent transition hover:border-accent-hover" data-chip="${kind}" data-value="${escapeHtml(value)}">${label}
+      <span class="grid size-4 place-items-center rounded-full transition hover:bg-accent/15" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 3 10 10M13 3 3 13"/></svg></span></button>`;
 
   if (filters.author) chips.push(chip(`Author: ${escapeHtml(filters.author)}`, 'author', filters.author));
   for (const code of filters.langs) {
@@ -686,7 +690,8 @@ function scrollToResults() {
   // header and search bar so the first row is not hidden underneath them.
   const results = $('.results');
   const bar = $('.catalog-searchbar');
-  const offset = (bar ? bar.getBoundingClientRect().height : 0) + parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h') || '64') + 16;
+  const header = $('[data-header]');
+  const offset = (bar ? bar.getBoundingClientRect().height : 0) + (header ? header.getBoundingClientRect().height : 0) + 16;
   const top = Math.max(0, results.getBoundingClientRect().top + window.scrollY - offset);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });

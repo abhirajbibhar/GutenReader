@@ -10,7 +10,7 @@
           : 'light';
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#111614' : '#f3f5f2';
+    if (meta) meta.content = theme === 'dark' ? '#0b1210' : '#f4f7f4';
   } catch {
     /* localStorage may be unavailable; default light theme applies. */
   }
